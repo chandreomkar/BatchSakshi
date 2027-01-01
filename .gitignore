@@ -6,6 +6,8 @@
 # Distribute the installable APK and redundant full bundles through Releases.
 /*.zip
 /Round 2/BatchSakshi-source.zip
+/Releases/*/*.sqlite
+/Releases/*/*.zip
 *.apk
 *.aab
 

@@ -85,11 +85,18 @@
     }
   ],
   "portal": {
-    "sha256": "a703c2d6cc88f1f2186b304f78c6a153e3511b1e8573b25e1399ea4461957c98",
-    "tables": 35,
-    "rows": 3995,
-    "links": 3992,
-    "unindexed": 10,
+    "sha256": "7b958e354738c7a65aed027bd9e8afeb22ea17c2a0ee03dbb2ba059d40b14088",
+    "tables": 107,
+    "rows": 7163,
+    "links": 7118,
+    "repeats": 17,
+    "earliest": "Jan-2019",
+    "unindexed": 39,
     "latest": "Nov-2026"
+  },
+  "bulletins": {
+    "sha256": "173a60f613299a51855998733e2b5ec5265a8eba1b5aa873105dd15bffb50475",
+    "documents": 9,
+    "links": 2
   }
 }

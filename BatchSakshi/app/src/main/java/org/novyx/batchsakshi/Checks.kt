@@ -127,9 +127,9 @@ fun verdictColors(v:Verdict)=when(v){
     }
     if(exercise)Txt(tr("Feb, May & Jun 2025  ·  9 local bulletins","फेब्रु., मे व जून २०२५  ·  ९ सूचना"),13,Grey,FontWeight.Medium)
     else {
-        Txt(tr("4,472 batch links   ·   Through Nov 2026","४,४७२ बॅच संदर्भ   ·   नोव्हेंबर २०२६ पर्यंत"),14,Ink,Bold)
+        Txt(tr("$linkTotal batch links   ·   Through Nov 2026","$linkTotal बॅच संदर्भ   ·   नोव्हेंबर २०२६ पर्यंत"),14,Ink,Bold)
         Gap(3)
-        Txt(tr("9 PDFs and 35 saved CDSCO tables. Coverage is incomplete.","९ PDF आणि ३५ जतन केलेले तक्ते. सर्व सूचना उपलब्ध नाहीत."),13,Grey)
+        Txt(tr("$pdfTotal PDFs and $tableTotal saved CDSCO tables. Coverage is incomplete.","$pdfTotal PDF आणि $tableTotal जतन केलेले तक्ते. सर्व सूचना उपलब्ध नाहीत."),13,Grey)
         if(v==Verdict.LOCAL){
             Gap(12)
             Hint(tr("Compare the number above with the pack. Check current notices with a pharmacist.","वरील क्रमांक पॅकशी जुळतो का ते पहा. नवीन सूचना औषधतज्ज्ञांसोबत तपासा."),true)
@@ -166,6 +166,7 @@ fun verdictColors(v:Verdict)=when(v){
 @Composable fun RecordCard(m:Station,h:Hit)=with(m){
     val n=h.notice
     val chosen=n.uid==confirmed?.uid
+    val related=library?.related(n)
     val why=when(h.why){
         Why.EXACT->tr("Exact code","क्रमांक जुळतो")
         Why.FORMAT->tr("Different punctuation","चिन्हे वेगळी")
@@ -180,6 +181,9 @@ fun verdictColors(v:Verdict)=when(v){
             Txt(if(chosen)tr("Confirmed","पुष्टी केली") else why,12,if(chosen)Fire else Gold,Bold)
         }
         Gap(7);Txt(n.product,16,Ink,Bold)
+        if(related!=null){
+            Gap(7);Txt(tr("Related alert or revision. Check the PDF before relying on the listed maker.","संबंधित सूचना किंवा दुरुस्ती आहे. उत्पादकासाठी मूळ PDF तपासा."),14,Fire,Bold)
+        }
         Gap(7);Txt(n.maker.ifBlank{tr("Maker unknown","उत्पादक उपलब्ध नाही")},13,Grey)
         Gap(6);Txt(tr("Expiry  ","मुदत  ")+n.expiry.ifBlank{"—"},14,Ink,Bold)
         if(n.reason.isNotBlank()){Gap(6);Txt(n.reason,14,Fire,FontWeight.Medium)}
@@ -194,6 +198,10 @@ fun verdictColors(v:Verdict)=when(v){
         Gap(12)
         if(n.portal==null)Action(tr("Open original PDF","मूळ PDF उघडा"),Ic.PictureAsPdf,alt=true){pdf(n.source,n)}
         else Action(tr("View saved record","जतन केलेली नोंद पहा"),Ic.Description,alt=true){pdf(n.source,n)}
+        if(related!=null){
+            Gap(8)
+            Action(tr("Open related PDF","संबंधित PDF उघडा"),Ic.PictureAsPdf,alt=true){pdf(related.source,related)}
+        }
         if(n.complete && confirmed==null){
             Gap(8)
             Action(tr("Compare with pack","पॅकशी तुलना करा"),Icons.AutoMirrored.Rounded.FactCheck){verify(n)}

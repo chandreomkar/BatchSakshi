@@ -1,0 +1,155 @@
+{
+  "airplaneMode": true,
+  "device": "sdk_gphone64_x86_64",
+  "api": 37,
+  "trials": [
+    {
+      "task": "A01",
+      "expectedText": "IEW-1487B",
+      "codes": [
+        "IEW-1487B"
+      ],
+      "containsExpected": true,
+      "expiry": "08\/2026",
+      "firstVerdict": "NEAR MATCH",
+      "rows": [
+        "jun_central-26-IEW-1487B"
+      ],
+      "ocrOnlyMs": 313,
+      "outcomeWithScriptedConfirmation": "MATCH"
+    },
+    {
+      "task": "A02",
+      "expectedText": "1-7831",
+      "codes": [
+        "1-7831"
+      ],
+      "containsExpected": true,
+      "expiry": "12\/2027",
+      "firstVerdict": "UNVERIFIED",
+      "rows": [],
+      "ocrOnlyMs": 232,
+      "outcomeWithScriptedConfirmation": "NOT LISTED"
+    },
+    {
+      "task": "A03",
+      "expectedText": "EZF-2107",
+      "codes": [
+        "EZF-2107"
+      ],
+      "containsExpected": true,
+      "expiry": "04\/2027",
+      "firstVerdict": "NEAR MATCH",
+      "rows": [
+        "jun_central-6-EZF-2107"
+      ],
+      "ocrOnlyMs": 309,
+      "outcomeWithScriptedConfirmation": "MATCH"
+    },
+    {
+      "task": "A04",
+      "expectedText": "TST2301",
+      "codes": [
+        "TST2301"
+      ],
+      "containsExpected": true,
+      "expiry": "APR-27",
+      "firstVerdict": "NEAR MATCH",
+      "rows": [
+        "may_state-101-TST2301",
+        "may_state-102-TST2301",
+        "may_state-103-TST2301",
+        "may_state-104-TST2301",
+        "may_state-105-TST2301"
+      ],
+      "ocrOnlyMs": 229,
+      "outcomeWithScriptedConfirmation": "NEAR MATCH"
+    },
+    {
+      "task": "A05",
+      "expectedText": "IEW1672C",
+      "codes": [
+        "IEW1672C"
+      ],
+      "containsExpected": true,
+      "expiry": "08\/2026",
+      "firstVerdict": "UNVERIFIED",
+      "rows": [],
+      "ocrOnlyMs": 298,
+      "outcomeWithScriptedConfirmation": "NOT LISTED"
+    },
+    {
+      "task": "A06",
+      "expectedText": "1-3098",
+      "codes": [
+        "1-3098"
+      ],
+      "containsExpected": true,
+      "expiry": "12\/2027",
+      "firstVerdict": "NEAR MATCH",
+      "rows": [
+        "jun_central-1-1-3098"
+      ],
+      "ocrOnlyMs": 250,
+      "outcomeWithScriptedConfirmation": "MATCH"
+    },
+    {
+      "task": "A07",
+      "expectedText": "IEW-1487?",
+      "codes": [
+        "IEW-1487?"
+      ],
+      "containsExpected": true,
+      "expiry": "08\/2026",
+      "firstVerdict": "NEAR MATCH",
+      "rows": [
+        "jun_central-26-IEW-1487B",
+        "jun_central-26-IEW-1487C"
+      ],
+      "ocrOnlyMs": 311,
+      "outcomeWithScriptedConfirmation": "NEAR MATCH"
+    },
+    {
+      "task": "A08",
+      "expectedText": "EZF-3046",
+      "codes": [
+        "EZF-3046"
+      ],
+      "containsExpected": true,
+      "expiry": "04\/2027",
+      "firstVerdict": "UNVERIFIED",
+      "rows": [],
+      "ocrOnlyMs": 315,
+      "outcomeWithScriptedConfirmation": "NOT LISTED"
+    },
+    {
+      "task": "A09",
+      "expectedText": "IEW1480C",
+      "codes": [
+        "IEW148C"
+      ],
+      "containsExpected": false,
+      "expiry": "08\/2026",
+      "firstVerdict": "NEAR MATCH",
+      "rows": [
+        "jun_central-25-IEW1480C",
+        "jun_central-26-IEW-1487C"
+      ],
+      "ocrOnlyMs": 309,
+      "outcomeWithScriptedConfirmation": "MATCH"
+    },
+    {
+      "task": "A10",
+      "expectedText": "IEW-1602B",
+      "codes": [
+        "IEW-1602B"
+      ],
+      "containsExpected": true,
+      "expiry": "08\/2026",
+      "firstVerdict": "UNVERIFIED",
+      "rows": [],
+      "ocrOnlyMs": 283,
+      "outcomeWithScriptedConfirmation": "NOT LISTED"
+    }
+  ]
+}

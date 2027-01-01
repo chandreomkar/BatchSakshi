@@ -1,0 +1,124 @@
+[
+  {
+    "id": "apr2025_spurious",
+    "month": "Apr-2025",
+    "kind": "spurious",
+    "posted": "2025-May-20",
+    "url": "https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2018/UploadAlertsFiles/List%20of%20mdapril25.pdf",
+    "sha256": "593446c0d2142fedd7977696b7a9c38db92ffb4edc986f17ad0af1250220b36a",
+    "standalone": true,
+    "expected": {
+      "1": "G303123"
+    }
+  },
+  {
+    "id": "mar2025_spurious",
+    "month": "Mar-2025",
+    "kind": "spurious",
+    "posted": "2025-Apr-18",
+    "url": "https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2018/UploadAlertsFiles/mdmar25.pdf",
+    "sha256": "34d18af4c554787c9453ba804dad871ce9b139b7c08df54cdce3ebed8fd4c18d",
+    "standalone": true,
+    "expected": {
+      "1": "5240226"
+    }
+  },
+  {
+    "id": "jan2025_revision",
+    "month": "Jan-2025",
+    "kind": "revision",
+    "posted": "2025-Apr-18",
+    "url": "https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2018/UploadAlertsFiles/Revise%20list%20drug%20alert%20January-2025.pdf",
+    "sha256": "c1df83663689a1190df821ff46a2d522d35ded54a213474b728b50063024c954",
+    "standalone": false,
+    "expected": {
+      "79": "5240367"
+    }
+  },
+  {
+    "id": "nov2024_revision",
+    "month": "Nov-2024",
+    "kind": "revision",
+    "posted": "2025-Apr-18",
+    "url": "https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2018/UploadAlertsFiles/Revise%20list%20drug%20alert%20November-2024.pdf",
+    "sha256": "67f41777ed98a9773f990952b61625b5221cc315efff1cccfa0b957234b18b56",
+    "standalone": false,
+    "expected": {
+      "40": "4F30009"
+    }
+  },
+  {
+    "id": "nov2024_spurious",
+    "month": "Nov-2024",
+    "kind": "spurious",
+    "posted": "2024-Dec-27",
+    "url": "https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2018/UploadAlertsFiles/List%20of%20Drugs,%20Medical%20Devices,%20Vaccine%20and%20Cosmetics%20declared%20as%20Spurious%20for%20the%20Month%20of%20November%E2%80%93%202024.pdf",
+    "sha256": "e1951ead85b45629e9471b04c1a571e4b8a76be4aa2e4bf900235fc2c62f16fd",
+    "standalone": false,
+    "expected": {
+      "1": "23443074",
+      "2": "824D054"
+    }
+  },
+  {
+    "id": "oct2024_spurious",
+    "month": "Oct-2024",
+    "kind": "spurious",
+    "posted": "2024-Nov-29",
+    "url": "https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2018/UploadAlertsFiles/List%20of%20Drugs-spurious%20alert%20-oct%202024.pdf",
+    "sha256": "109f95ba2162ecfee6cc5295abed634c4bf7dd4ddf7385a7b257a44032d43b64",
+    "standalone": false,
+    "expected": {
+      "1": "23444296",
+      "2": "23460072",
+      "3": "SIE0116A"
+    }
+  },
+  {
+    "id": "sep2024_spurious",
+    "month": "Sep-2024",
+    "kind": "spurious",
+    "posted": "2024-Oct-24",
+    "url": "https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2018/UploadAlertsFiles/List%20of%20spurious%20Drugs%20for%20the%20month%20of%20Sept-2024.pdf",
+    "sha256": "c85f6e2bb4f7cbfbeaa6def6d1c90db88e5ec82d66c1bf9cedab71d2fd441054",
+    "standalone": false,
+    "expected": {
+      "1": "GH30334",
+      "2": "GDXD0581",
+      "3": "23443507",
+      "4": "G202620"
+    }
+  },
+  {
+    "id": "aug2024_spurious",
+    "month": "Aug-2024",
+    "kind": "spurious",
+    "posted": "2024-Sep-20",
+    "url": "https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2018/UploadAlertsFiles/List%20of%20Drugs%20%20declared%20as%20spurious.pdf",
+    "sha256": "3410887c8a8a0ddcd8fba4eb5908beba6d23f80f92e15f19303e59831646b70e",
+    "standalone": false,
+    "expected": {
+      "1": "KFA0300",
+      "2": "SID2041A",
+      "3": "GTE1350A",
+      "4": "18230080",
+      "5": "GDB23041A"
+    }
+  },
+  {
+    "id": "apr2024_spurious",
+    "month": "Apr-2024",
+    "kind": "spurious",
+    "posted": "2024-May-17",
+    "url": "https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2018/UploadAlertsFiles/SPURIOUS%20ALERTaprl24.pdf",
+    "sha256": "0ddfa36a2904691416e54730ef14f37110e2ae8acf55261244ddbac1778f9e2e",
+    "standalone": false,
+    "expected": {
+      "1": "E16DV23001",
+      "2": "18230073",
+      "3": "FHA0966",
+      "4": "GKE0938A",
+      "5": "BHCJ-009"
+    }
+  }
+]

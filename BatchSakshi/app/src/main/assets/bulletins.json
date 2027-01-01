@@ -1,0 +1,281 @@
+[
+  {
+    "id": "apr2025_spurious",
+    "month": "Apr-2025",
+    "kind": "spurious",
+    "posted": "2025-May-20",
+    "url": "https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2018/UploadAlertsFiles/List%20of%20mdapril25.pdf",
+    "sha256": "593446c0d2142fedd7977696b7a9c38db92ffb4edc986f17ad0af1250220b36a",
+    "standalone": true,
+    "pages": 1,
+    "rows": [
+      {
+        "row": 1,
+        "code": "G303123",
+        "page": 1,
+        "top": 0.28828194628861203,
+        "bottom": 0.48451713817846315,
+        "raw": "G303123",
+        "product": "Nandrolone Decanoate Injection IP 50 mg/ml (DECA- DURABOLIN 50 Inj.)",
+        "expiry": "Oct-2027",
+        "maker": "Under Investigation",
+        "result": "Identification and Assay of Nandrolone Decanoate"
+      }
+    ]
+  },
+  {
+    "id": "mar2025_spurious",
+    "month": "Mar-2025",
+    "kind": "spurious",
+    "posted": "2025-Apr-18",
+    "url": "https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2018/UploadAlertsFiles/mdmar25.pdf",
+    "sha256": "34d18af4c554787c9453ba804dad871ce9b139b7c08df54cdce3ebed8fd4c18d",
+    "standalone": true,
+    "pages": 1,
+    "rows": [
+      {
+        "row": 1,
+        "code": "5240226",
+        "page": 1,
+        "top": 0.29453068843558505,
+        "bottom": 0.48854857314949934,
+        "raw": "5240226",
+        "product": "Telma 40 (Telmisartan Tab I.P. 40mg)",
+        "expiry": "Jan-27",
+        "maker": "Under Investigation",
+        "result": "Does not Conform to I.P."
+      }
+    ]
+  },
+  {
+    "id": "jan2025_revision",
+    "month": "Jan-2025",
+    "kind": "revision",
+    "posted": "2025-Apr-18",
+    "url": "https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2018/UploadAlertsFiles/Revise%20list%20drug%20alert%20January-2025.pdf",
+    "sha256": "c1df83663689a1190df821ff46a2d522d35ded54a213474b728b50063024c954",
+    "standalone": false,
+    "pages": 1,
+    "rows": [
+      {
+        "row": 79,
+        "code": "5240367",
+        "page": 1,
+        "top": 0.31635086930395706,
+        "bottom": 0.495383706769759
+      }
+    ]
+  },
+  {
+    "id": "nov2024_revision",
+    "month": "Nov-2024",
+    "kind": "revision",
+    "posted": "2025-Apr-18",
+    "url": "https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2018/UploadAlertsFiles/Revise%20list%20drug%20alert%20November-2024.pdf",
+    "sha256": "67f41777ed98a9773f990952b61625b5221cc315efff1cccfa0b957234b18b56",
+    "standalone": false,
+    "pages": 1,
+    "rows": [
+      {
+        "row": 40,
+        "code": "4F30009",
+        "page": 1,
+        "top": 0.3556574499808945,
+        "bottom": 0.5583078099790949
+      }
+    ]
+  },
+  {
+    "id": "nov2024_spurious",
+    "month": "Nov-2024",
+    "kind": "spurious",
+    "posted": "2024-Dec-27",
+    "url": "https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2018/UploadAlertsFiles/List%20of%20Drugs,%20Medical%20Devices,%20Vaccine%20and%20Cosmetics%20declared%20as%20Spurious%20for%20the%20Month%20of%20November%E2%80%93%202024.pdf",
+    "sha256": "e1951ead85b45629e9471b04c1a571e4b8a76be4aa2e4bf900235fc2c62f16fd",
+    "standalone": false,
+    "pages": 2,
+    "rows": [
+      {
+        "row": 1,
+        "code": "23443074",
+        "page": 1,
+        "top": 0.29789988101631326,
+        "bottom": 0.5286290203908895
+      },
+      {
+        "row": 2,
+        "code": "824D054",
+        "page": 1,
+        "top": 0.5286290203908895,
+        "bottom": 0.7594131964676165
+      }
+    ]
+  },
+  {
+    "id": "oct2024_spurious",
+    "month": "Oct-2024",
+    "kind": "spurious",
+    "posted": "2024-Nov-29",
+    "url": "https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2018/UploadAlertsFiles/List%20of%20Drugs-spurious%20alert%20-oct%202024.pdf",
+    "sha256": "109f95ba2162ecfee6cc5295abed634c4bf7dd4ddf7385a7b257a44032d43b64",
+    "standalone": false,
+    "pages": 2,
+    "rows": [
+      {
+        "row": 1,
+        "code": "23444296",
+        "page": 1,
+        "top": 0.3096989990386235,
+        "bottom": 0.5173520152253658
+      },
+      {
+        "row": 2,
+        "code": "23460072",
+        "page": 1,
+        "top": 0.5173520152253658,
+        "bottom": 0.725021845504532
+      },
+      {
+        "row": 3,
+        "code": "SIE0116A",
+        "page": 1,
+        "top": 0.725021845504532,
+        "bottom": 0.8639533568128526
+      }
+    ]
+  },
+  {
+    "id": "sep2024_spurious",
+    "month": "Sep-2024",
+    "kind": "spurious",
+    "posted": "2024-Oct-24",
+    "url": "https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2018/UploadAlertsFiles/List%20of%20spurious%20Drugs%20for%20the%20month%20of%20Sept-2024.pdf",
+    "sha256": "c85f6e2bb4f7cbfbeaa6def6d1c90db88e5ec82d66c1bf9cedab71d2fd441054",
+    "standalone": false,
+    "pages": 2,
+    "rows": [
+      {
+        "row": 1,
+        "code": "GH30334",
+        "page": 1,
+        "top": 0.28122689664244105,
+        "bottom": 0.4201606145673811
+      },
+      {
+        "row": 2,
+        "code": "GDXD0581",
+        "page": 1,
+        "top": 0.4201606145673811,
+        "bottom": 0.5590774671374202
+      },
+      {
+        "row": 3,
+        "code": "23443507",
+        "page": 1,
+        "top": 0.5590774671374202,
+        "bottom": 0.8585164429008287
+      },
+      {
+        "row": 4,
+        "code": "G202620",
+        "page": 2,
+        "top": 0.04777262999984724,
+        "bottom": 0.23250691812757038
+      }
+    ]
+  },
+  {
+    "id": "aug2024_spurious",
+    "month": "Aug-2024",
+    "kind": "spurious",
+    "posted": "2024-Sep-20",
+    "url": "https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2018/UploadAlertsFiles/List%20of%20Drugs%20%20declared%20as%20spurious.pdf",
+    "sha256": "3410887c8a8a0ddcd8fba4eb5908beba6d23f80f92e15f19303e59831646b70e",
+    "standalone": false,
+    "pages": 2,
+    "rows": [
+      {
+        "row": 1,
+        "code": "KFA0300",
+        "page": 1,
+        "top": 0.3664482461980954,
+        "bottom": 0.6415658737189616
+      },
+      {
+        "row": 2,
+        "code": "SID2041A",
+        "page": 1,
+        "top": 0.6415658737189616,
+        "bottom": 0.8261623474154918
+      },
+      {
+        "row": 3,
+        "code": "GTE1350A",
+        "page": 2,
+        "top": 0.1213679284107003,
+        "bottom": 0.3059643764708247
+      },
+      {
+        "row": 4,
+        "code": "18230080",
+        "page": 2,
+        "top": 0.3059643764708247,
+        "bottom": 0.4907257994636249
+      },
+      {
+        "row": 5,
+        "code": "GDB23041A",
+        "page": 2,
+        "top": 0.4907257994636249,
+        "bottom": 0.6754918067119037
+      }
+    ]
+  },
+  {
+    "id": "apr2024_spurious",
+    "month": "Apr-2024",
+    "kind": "spurious",
+    "posted": "2024-May-17",
+    "url": "https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2018/UploadAlertsFiles/SPURIOUS%20ALERTaprl24.pdf",
+    "sha256": "0ddfa36a2904691416e54730ef14f37110e2ae8acf55261244ddbac1778f9e2e",
+    "standalone": false,
+    "pages": 3,
+    "rows": [
+      {
+        "row": 1,
+        "code": "E16DV23001",
+        "page": 1,
+        "top": 0.4542262733932469,
+        "bottom": 0.779647909828893
+      },
+      {
+        "row": 2,
+        "code": "18230073",
+        "page": 1,
+        "top": 0.779647909828893,
+        "bottom": 0.8734126189558592
+      },
+      {
+        "row": 3,
+        "code": "FHA0966",
+        "page": 2,
+        "top": 0.2380904450536477,
+        "bottom": 0.47075524392070595
+      },
+      {
+        "row": 4,
+        "code": "GKE0938A",
+        "page": 2,
+        "top": 0.47075524392070595,
+        "bottom": 0.6802223879025475
+      },
+      {
+        "row": 5,
+        "code": "BHCJ-009",
+        "page": 2,
+        "top": 0.7273903000936155,
+        "bottom": 0.8675669998009989
+      }
+    ]
+  }
+]

@@ -26,20 +26,57 @@ portal=assets/'portal.json'
 meta=info['portal']
 assert digest(portal)==meta['sha256']
 tables=json.loads(portal.read_bytes())
-assert len(tables)==meta['tables']==35 and meta['latest']=='Nov-2026'
+assert len(tables)==meta['tables']==107
+assert meta['earliest']=='Jan-2019' and meta['latest']=='Nov-2026'
 assert len({(s['month'],s['kind']) for s in tables})==len(tables)
+assert {s['url']:s['sha256'] for s in tables}==json.loads((root/'tools/portal_sources.json').read_bytes())
 records=[r for t in tables for r in t['rows']]
-assert len(records)==meta['rows']==3995 and sum(not r['codes'] for r in records)==meta['unindexed']==10
-links=[code for r in records for code in r['codes']]
-assert all(isinstance(code,str) and code for code in links) and len(links)==meta['links']==3992
-assert 'PSV-02/26' in links and '26861295' not in links and '03BF2260' in links
+assert len(records)==meta['rows']==7163 and sum(not r['codes'] for r in records)==meta['unindexed']==39
+assert sum('repeatOf' in r for r in records)==meta['repeats']==17
+links=[code for r in records if 'repeatOf' not in r for code in r['codes']]
+assert all(isinstance(code,str) and code for code in links) and len(links)==meta['links']==7118
+assert {'PSV-02/26','03BF2260','21702S1117','17B24005','OL0492','GN2064','AB301008C','WM21E005'} <= set(links)
 assert all(not r['confirm'] for t in tables if t['kind']=='spurious' for r in t['rows'])
 for t in tables:
     assert t['url'].startswith('https://cdscoonline.gov.in/CDSCO/filtered')
     assert len(t['sha256'])==64
-    assert all(isinstance(r['raw'],str) and r['row']==i for i,r in enumerate(t['rows'],1))
-print('Verified 35 portal tables, 3,995 source records, 3,992 batch links.')
-print('Checked 9 PDFs, 481 source records and highlight positions, 480 code links, dates, zeros and shared identity.')
+    for i,r in enumerate(t['rows'],1):
+        assert isinstance(r['raw'],str) and r['row']==i
+        if 'repeatOf' in r:
+            assert 0<r['repeatOf']<i
+            assert {k:v for k,v in r.items() if k!='repeatOf'}==dict(t['rows'][r['repeatOf']-1],row=i)
+        if '?' in r['raw']: assert not r['confirm']
+index=assets/'bulletins.json'
+assert digest(index)==info['bulletins']['sha256']
+extra=json.loads(index.read_bytes())
+assert len(extra)==info['bulletins']['documents']==9
+assert len({s['sha256'] for s in info['sources']+extra})==18
+linked={(t['month'],code) for t in tables for r in t['rows'] for code in r['codes']}
+added=[]
+reference=set()
+for s in extra:
+    assert digest(assets/'bulletins'/(s['id']+'.pdf'))==s['sha256']
+    assert s['url'].startswith('https://cdsco.gov.in/')
+    for r in s['rows']:
+        assert 1<=r['page']<=s['pages'] and 0<=r['top']<r['bottom']<=1
+        k=(s['month'],r['code'])
+        if s['standalone']:
+            assert k not in linked and r['raw']==r['code'] and r['maker']=='Under Investigation'
+            added.append(r['code'])
+        else:
+            assert k in linked
+            reference.add(k)
+assert len(reference)==21 and set(added)=={'5240226','G303123'}
+assert len(added)==info['bulletins']['links']==2
+with sqlite3.connect(file.as_uri()+'?mode=ro',uri=True) as db:
+    baseline=[r[0] for r in db.execute('select printed_id from ids')]
+all_codes=links+baseline+added
+assert len(all_codes)==7600 and len(set(all_codes))==7281
+assert sum(x.startswith('0') for x in all_codes)==118
+assert all_codes.count('05240198')==1 and '5240198' not in all_codes
+assert '05240226' in all_codes and '5240226' in all_codes
+assert all_codes.count('TST2301')==5 and '26861295' not in all_codes
+print('Verified 107 portal tables, 18 PDFs, 7,600 links, 7,281 distinct codes and 21 supporting PDF rows.')
 if len(sys.argv)>1:
     apk=Path(sys.argv[1])
     with zipfile.ZipFile(apk) as a:

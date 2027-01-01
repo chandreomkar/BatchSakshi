@@ -64,6 +64,13 @@ class Station(app:Application):AndroidViewModel(app){
     private var recorded=0L
     init { manage("load") }
     fun tr(en:String,mr:String)=if(marathi)mr else en
+    fun number(value:Int):String{
+        val text=String.format(Locale.US,"%,d",value)
+        return if(!marathi)text else text.map{if(it in '0'..'9')"०१२३४५६७८९"[it-'0'] else it}.joinToString("")
+    }
+    val linkTotal get()=number(library?.allRows?.size ?: 0)
+    val pdfTotal get()=number(library?.documents?.size ?: 0)
+    val tableTotal get()=number(library?.tableCount ?: 0)
     fun language(){marathi=!marathi;pref.edit().putBoolean("mr",marathi).apply()}
     fun manage(op:String,uri:Uri?=null){
         if(busy)return

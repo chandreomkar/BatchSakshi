@@ -4,15 +4,15 @@
 
 Scan a printed medicine batch, review possible matches and inspect the source PDF or saved CDSCO portal record. The Android prototype runs offline in English and Marathi.
 
-[Android 1.1 update guide](Releases/1.1/Update%20guide.md) · [Available releases](https://github.com/chandreomkar/BatchSakshi/releases) · [Scan update and test evidence](BatchSakshi/evaluation/Scan-1.1.md) · [Watch the walkthrough](Round%202/Demo/Practice%20walkthrough.mp4) · [Read the shortlisted deck](V2/NovYX_FH-2_BatchSakshi_V2.pdf)
+[Android 1.2 update guide](Releases/1.2/Update%20guide.md) · [Available releases](https://github.com/chandreomkar/BatchSakshi/releases) · [Database coverage and tests](BatchSakshi/evaluation/Database-1.2.md) · [Watch the walkthrough](Round%202/Demo/Practice%20walkthrough.mp4) · [Read the shortlisted deck](V2/NovYX_FH-2_BatchSakshi_V2.pdf)
 
-> **For supervised demonstrations only.** The offline index includes selected reports from January 2025 through November 2026. Coverage is incomplete. An absent record does not establish safety or authenticity. Do not use the pilot for treatment or dispensing decisions.
+> **For supervised demonstrations only.** The offline index includes selected reports from January 2019 through November 2026. Coverage is incomplete. An absent record does not establish safety or authenticity. Do not use the pilot for treatment or dispensing decisions.
 
 <p>
-  <img src="BatchSakshi/evaluation/scan11/home11.png" width="23%" alt="Android home screen">
-  <img src="BatchSakshi/evaluation/scan11/reading11.png" width="23%" alt="Reviewing a code captured by the camera">
-  <img src="BatchSakshi/evaluation/scan11/evidence11.png" width="23%" alt="Original bulletin with a highlighted row">
-  <img src="BatchSakshi/evaluation/scan11/mr11.png" width="23%" alt="Marathi interface">
+  <img src="BatchSakshi/evaluation/db12/home12.png" width="23%" alt="Android home screen">
+  <img src="BatchSakshi/evaluation/db12/read12.png" width="23%" alt="Reviewing a code captured by the camera">
+  <img src="BatchSakshi/evaluation/db12/revised12.png" width="23%" alt="Original bulletin with a highlighted row">
+  <img src="BatchSakshi/evaluation/db12/mr12.png" width="23%" alt="Marathi interface">
 </p>
 
 ## Try it offline
@@ -44,7 +44,7 @@ cd BatchSakshi
 python tools/check_release.py app/build/outputs/apk/pilot/app-pilot.apk
 ```
 
-Normal search includes 4,472 batch links from 4,476 rows in nine PDFs and 35 tables. The [CDSCO portal](https://cdscoonline.gov.in/CDSCO/viewPublicNSQDrug) data are saved offline. Practice uses 480 links from 481 PDF rows. [Source checksums](BatchSakshi/evaluation/Evidence/source_index.json) and [validation notes](BatchSakshi/evaluation/Evidence/Validation.md) document the archive. Physical-device testing and independent human review remain open.
+Normal search covers 7,600 links and 7,281 distinct codes. The archive contains 18 PDFs and 107 tables. The [CDSCO portal](https://cdscoonline.gov.in/CDSCO/viewPublicNSQDrug) data are saved offline. Practice uses the original 480 links from 481 PDF rows. [Source checksums](BatchSakshi/evaluation/Evidence/source_index.json) and [validation notes](BatchSakshi/evaluation/Evidence/Validation.md) document the archive. Physical-device testing and independent human review remain open.
 
 ## Project files
 

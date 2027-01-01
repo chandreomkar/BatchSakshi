@@ -46,8 +46,8 @@ class OfflineTest {
     }
     @Test fun portalScope(){
         val l=testVault().load()
-        assertEquals(4472,l.allRows.size)
-        assertEquals(3992,l.portalRows.size)
+        assertEquals(7600,l.allRows.size)
+        assertEquals(7118,l.portalRows.size)
         val normal=Policy(indexed=true)
         fun lookup(value:String)=Engine.decide(l.allRows,listOf(value),normal,localChecked=true)
         val saved=lookup("PSV-02/26")
@@ -61,6 +61,43 @@ class OfflineTest {
         assertEquals(Verdict.NEAR,lookup("5240198").verdict)
         assertTrue(l.portalRows.any{it.code=="03BF2260" && it.raw.startsWith("03BF226")})
         assertTrue(l.portalRows.all{it.portal!=null && it.key==Engine.key(it.code)})
+    }
+    @Test fun historyAndRevisions(){
+        val v=testVault()
+        val archive=v.load()
+        assertEquals(107,archive.tableCount)
+        assertEquals(7281,archive.allRows.map{it.code}.toSet().size)
+        assertEquals(7600,archive.allRows.map{it.uid}.toSet().size)
+        assertEquals(118,archive.allRows.count{it.code.startsWith("0")})
+        assertEquals(42,archive.missingCodes)
+        assertEquals(480,archive.rows.size)
+        fun find(code:String)=Engine.search(archive.allRows,listOf(code)).filter{it.why==Why.EXACT}.map{it.notice}
+        assertTrue(find("21702S1117").any{it.period=="Jan-2019"})
+        assertTrue(find("17B24005").any{it.period=="Dec-2024"})
+        assertEquals(1,find("DL5872").count{it.period=="Apr-2020"})
+        assertEquals(2,find("BHCJ-009").count{it.period=="Apr-2024"})
+        for(code in listOf("AB301008C","WM21E005","OL0492","GN2064","AS-9057")){
+            assertTrue(find(code).any{!it.complete})
+        }
+        val corrected=find("4F30009").single{it.period=="Nov-2024"}
+        assertFalse(corrected.complete)
+        assertEquals("nov2024_revision",archive.related(corrected)?.source)
+        assertEquals(40,archive.related(corrected)?.serial)
+        assertTrue(find("5240226").any{it.source=="mar2025_spurious" && !it.complete})
+        assertTrue(find("05240226").any{it.source.startsWith("may_")})
+        assertTrue(archive.rows.none{it.code=="G303123"})
+        assertTrue(find("G303123").any{it.source=="apr2025_spurious" && !it.complete})
+        assertEquals(21,archive.extra.references.size)
+        assertEquals(18,archive.documents.size)
+        for(doc in archive.extra.documents){
+            ParcelFileDescriptor.open(archive.pdf(doc.id),ParcelFileDescriptor.MODE_READ_ONLY).use{fd->
+                PdfRenderer(fd).use{pdf->assertEquals(doc.pages,pdf.pageCount)}
+            }
+        }
+        val damaged=archive.pdf("mar2025_spurious")
+        damaged.writeText("test damaged cache")
+        assertEquals(7600,v.load().allRows.size)
+        assertTrue(damaged.length()>100000)
     }
     @Test fun galleryDecode(){
         val file=File(context.cacheDir,"test-label.png")

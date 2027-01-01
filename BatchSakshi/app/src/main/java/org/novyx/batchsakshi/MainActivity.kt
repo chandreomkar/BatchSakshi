@@ -210,8 +210,8 @@ class MainActivity:ComponentActivity(){
         Row(verticalAlignment=CenterVertically){
             BoxIcon(Ic.Inventory2);Space()
             Column(Modifier.weight(1f)){
-                Txt(tr("4,472 batch links","४,४७२ बॅच संदर्भ"),16,Ink,Bold)
-                Txt(tr("CDSCO  ·  Jan 2025 to Nov 2026","CDSCO  ·  जाने. २०२५ ते नोव्हें. २०२६"),13,Grey)
+                Txt(tr("$linkTotal batch links","$linkTotal बॅच संदर्भ"),16,Ink,Bold)
+                Txt(tr("CDSCO  ·  Jan 2019 to Nov 2026","CDSCO  ·  जाने. २०१९ ते नोव्हें. २०२६"),13,Grey)
             }
             IconButton({go(Screen.LIBRARY)}){Glyph(Icons.AutoMirrored.Rounded.ArrowForward,Teal,22,tr("Open notices","सूचना उघडा"))}
         }

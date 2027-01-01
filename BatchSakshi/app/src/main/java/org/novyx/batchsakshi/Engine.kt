@@ -3,6 +3,11 @@ package org.novyx.batchsakshi
 import java.text.Normalizer
 import java.util.Locale
 
+fun reportPeriod(id:String):String{
+    val year=id.substringBefore("_").drop(3).ifEmpty{"2025"}
+    return id.take(3).replaceFirstChar{it.uppercaseChar()}+"-"+year
+}
+
 data class Notice(val source:String, val serial:Int, val page:Int, val product:String, val maker:String,
     val expiry:String, val month:String, val raw:String, val reason:String, val url:String,
     val top:Float, val bottom:Float, val complete:Boolean, val code:String, val key:String, val portal:PortalInfo?=null) {
@@ -10,9 +15,10 @@ data class Notice(val source:String, val serial:Int, val page:Int, val product:S
     val type get()=portal?.category ?: when(source.substringAfter("_")){
         "central" -> "Central NSQ"
         "state" -> "State NSQ"
+        "revision" -> "Revised alert"
         else -> "Spurious"
     }
-    val period get()=portal?.period ?: (source.take(3).replaceFirstChar{it.uppercaseChar()}+" 2025")
+    val period get()=portal?.period ?: reportPeriod(source)
 }
 data class PortalInfo(val period:String,val category:String,val agency:String,val lab:String,
     val made:String,val remarks:String,val reply:String,val brand:String,val makerName:String)

@@ -30,7 +30,7 @@ fun stamp(ms:Long)=SimpleDateFormat("dd MMM yyyy · HH:mm", Locale.ENGLISH).form
     var q by remember{mutableStateOf("")}
     Txt(tr("Saved notices","जतन केलेल्या सूचना"),25,Ink,Bold)
     Gap(7)
-    Txt(tr("9 PDFs + 35 tables   •   4,472 batch links","९ PDF + ३५ तक्ते   •   ४,४७२ बॅच संदर्भ"),14,Grey)
+    Txt(tr("$pdfTotal PDFs + $tableTotal tables   •   $linkTotal batch links","$pdfTotal PDF + $tableTotal तक्ते   •   $linkTotal बॅच संदर्भ"),14,Grey)
     Gap(13)
     OutlinedTextField(q,{q=it.take(50)},leadingIcon={Glyph(Ic.Search)},modifier=Modifier.fillMaxWidth(),singleLine=true,
         placeholder={Text(tr("Product, maker or batch","औषध, उत्पादक किंवा बॅच"))},shape=Small,
@@ -54,15 +54,15 @@ fun stamp(ms:Long)=SimpleDateFormat("dd MMM yyyy · HH:mm", Locale.ENGLISH).form
             Gap(12);Action(tr("Verify local files","फाइल तपासा"),Ic.VerifiedUser,alt=true){manage("verify")}
         }
         Gap(12)
-        Txt(tr("Search above to find records in the 35 saved portal tables and nine PDFs.","३५ तक्ते आणि नऊ PDF मधील नोंदी वर शोधा."),14,Grey)
+        Txt(tr("Search above to find batch records from Jan 2019 to Nov 2026. Selected reports only.","जानेवारी २०१९ ते नोव्हेंबर २०२६ या काळातील निवडक नोंदी वर शोधा."),14,Grey)
         Gap(10);PortalLink(m)
         Gap(18);Txt(tr("Original CDSCO PDFs","मूळ CDSCO PDF"),17,Ink,Bold)
-        archive.sources.sortedBy{when(it.id.take(3)){"jun"->0;"may"->1;else->2}}.forEach{d->
+        archive.documents.sortedByDescending{it.id.substringBefore("_").drop(3).ifEmpty{"2025"}+("janfebmaraprmayjunjulaugsepoctnovdec".indexOf(it.id.take(3))).toString().padStart(2,'0')}.forEach{d->
             LineItem(Ic.PictureAsPdf,d.title,tr("${d.count} entries   ·   ${d.pages} pages","${d.count} नोंदी   ·   ${d.pages} पाने")){pdf(d.id)}
             HorizontalDivider(color=Line)
         }
         Gap(16);Txt(tr("Restore this release","मूळ संग्रह पुन्हा जोडा"),17,Ink,Bold)
-        Gap(6);Txt(tr("Import a matching NovYX PDF archive backup. Portal tables stay bundled with the app. Unknown releases and changed files are rejected. This cannot refresh source dates.","याच आवृत्तीची NovYX ZIP निवडा. बदललेल्या फाइल नाकारल्या जातील. मूळ तारखा बदलणार नाहीत."),14,Grey)
+        Gap(6);Txt(tr("Import a matching NovYX PDF archive backup. Additional bulletins and tables stay bundled with the app. Unknown releases and changed files are rejected. This cannot refresh source dates.","याच आवृत्तीची NovYX ZIP निवडा. बदललेल्या फाइल नाकारल्या जातील. मूळ तारखा बदलणार नाहीत."),14,Grey)
         Gap();Action(tr("Import backup","बॅकअप निवडा"),Ic.FileOpen,alt=true){pick.launch(arrayOf("application/zip","application/x-zip-compressed"))}
         Gap(8);Action(tr("Restore bundled copy","मूळ प्रत परत मिळवा"),Ic.Restore,alt=true){manage("restore")}
     }
@@ -82,6 +82,14 @@ fun stamp(ms:Long)=SimpleDateFormat("dd MMM yyyy · HH:mm", Locale.ENGLISH).form
         Txt(tr("Saved CDSCO record","जतन केलेली CDSCO नोंद"),22,Ink,Bold)
         Gap(6)
         Txt(n.type+"   ·   "+info.period,15,Teal,Bold)
+        library?.related(n)?.let{rel->
+            Gap()
+            Hint(tr("Related PDF or revision available. Check it for changes to the original report.","संबंधित PDF किंवा दुरुस्ती पहा. मूळ नोंदीत बदल असू शकतो."),true)
+            Gap()
+            Action(tr("Open related PDF","संबंधित PDF उघडा"),Ic.PictureAsPdf,alt=true){
+                notice=rel;docId=rel.source;pageNumber=rel.page
+            }
+        }
         Gap()
         Panel{
             val fields=listOf(
@@ -111,7 +119,7 @@ fun stamp(ms:Long)=SimpleDateFormat("dd MMM yyyy · HH:mm", Locale.ENGLISH).form
     val selected=notice
     if(selected?.portal!=null){PortalPage(m,selected);return@with}
     val archive=library?:return@with
-    val doc=archive.sources.first{it.id==docId}
+    val doc=archive.documents.first{it.id==docId}
     var zoom by remember {mutableFloatStateOf(1f)}
     var bitmap by remember{mutableStateOf<Bitmap?>(null)}
     var failedPage by remember{mutableStateOf(false)}
@@ -213,13 +221,13 @@ fun stamp(ms:Long)=SimpleDateFormat("dd MMM yyyy · HH:mm", Locale.ENGLISH).form
         dismissButton={TextButton({confirm=false}){Text(tr("Cancel","रद्द"))}})
 }
 @Composable fun About(m:Station)=with(m){
-    Panel(Ocean){Txt("BatchSakshi",25,White,Bold);Txt("NovYX    /    FH-2    /    1.1 pilot",14,Mint)}
+    Panel(Ocean){Txt("BatchSakshi",25,White,Bold);Txt("NovYX    /    FH-2    /    1.2 pilot",14,Mint)}
     Gap();Hint(tr("Training prototype. Check the original bulletin with a pharmacist. Never use these results to change treatment.","सरावासाठी नमुना. मूळ सूचना औषधतज्ज्ञांसोबत तपासा. या निकालावरून उपचार बदलू नका."),true)
     Gap()
     Verdict.entries.forEach{v->Txt(v.label,16,verdictColors(v).first,Bold)
         Txt(if(v==Verdict.UNKNOWN)tr("A reliable answer needs clearer input or newer coverage.","खात्रीसाठी स्पष्ट क्रमांक किंवा नवीन यादी आवश्यक आहे.") else guidance(v),14,Grey);Gap()}
     Txt(tr("Source limits","संग्रहाच्या मर्यादा"),18,Ink,Bold)
-    Gap(5);Txt(tr("NSQ means Not of Standard Quality. Spurious notices are separate and may include investigations. A notice alone is not a recall order. 13 rows lack indexed codes. Normal checks include 35 portal tables and nine PDFs. Practice uses only the nine PDFs.","NSQ म्हणजे दर्जाच्या निकषांमध्ये अपयश. बनावट औषधांबद्दलच्या सूचना वेगळ्या आहेत. चौकशी सुरू असू शकते. सूचना म्हणजे परत मागवण्याचा आदेश नाही. १३ नोंदींमध्ये शोधता येणारा क्रमांक नाही. ३५ तक्ते व नऊ PDF तपासले जातात. सरावात फक्त नऊ PDF वापरले जातात."),14,Grey)
+    Gap(5);Txt(tr("NSQ means Not of Standard Quality. Spurious notices are separate and may include investigations. A notice alone is not a recall order. ${number(library?.missingCodes?:0)} rows lack indexed codes. Normal checks use $tableTotal portal tables and $pdfTotal PDFs. Practice uses the original nine PDFs.","NSQ म्हणजे दर्जाच्या निकषांमध्ये अपयश. बनावट औषधांबद्दलच्या सूचना वेगळ्या आहेत. चौकशी सुरू असू शकते. सूचना म्हणजे परत मागवण्याचा आदेश नाही. ${number(library?.missingCodes?:0)} नोंदींमध्ये शोधता येणारा क्रमांक नाही. $tableTotal तक्ते व $pdfTotal PDF तपासले जातात. सरावात मूळ नऊ PDF वापरले जातात."),14,Grey)
     Gap();Txt(tr("Privacy and timing","गोपनीयता आणि वेळ"),18,Ink,Bold);Gap(5)
     Txt(tr("Images stay in memory. The app requests no internet permission. Timing starts at camera or keyboard launch, or when a photo is selected. Retries and confirmation are included. A practice image is not a physical scan.","फोटो फक्त तात्पुरते वापरले जातात. ॲप इंटरनेटची परवानगी मागत नाही. वेळेमध्ये पुन्हा प्रयत्न आणि पुष्टी समाविष्ट आहे. सरावाचा फोटो म्हणजे प्रत्यक्ष स्कॅन नाही."),14,Grey)
     Gap();Txt("CDSCO  ·  CameraX  ·  ML Kit  ·  SQLite",13,Teal,Bold)
