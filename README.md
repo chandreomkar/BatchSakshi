@@ -2,22 +2,28 @@
 
 **NovYX · INCURSION 2027 · Final Hour FH-2**
 
-Scan a printed medicine batch, review possible matches and open the exact row in the original CDSCO bulletin. The Android prototype runs offline in English and Marathi.
+Scan a printed medicine batch, review possible matches and inspect the source PDF or saved CDSCO portal record. The Android prototype runs offline in English and Marathi.
 
-[Download the Android pilot](https://github.com/chandreomkar/BatchSakshi/releases/download/v1.0-pilot/BatchSakshi-NovYX.apk) · [All release files](https://github.com/chandreomkar/BatchSakshi/releases/tag/v1.0-pilot) · [Watch the walkthrough](Round%202/Demo/Practice%20walkthrough.mp4) · [Read the shortlisted deck](V2/NovYX_FH-2_BatchSakshi_V2.pdf)
+[Download Android 1.1](https://github.com/chandreomkar/BatchSakshi/releases/download/v1.1-pilot/BatchSakshi-NovYX-v1.1.apk) · [Scan update and test evidence](BatchSakshi/evaluation/Scan-1.1.md) · [Watch the walkthrough](Round%202/Demo/Practice%20walkthrough.mp4) · [Read the shortlisted deck](V2/NovYX_FH-2_BatchSakshi_V2.pdf)
 
-> **For supervised demonstrations only.** This archive covers February, May and June 2025. An absent record does not establish safety or authenticity. Do not use the pilot for treatment or dispensing decisions.
+> **For supervised demonstrations only.** The offline index includes selected reports from January 2025 through November 2026. Coverage is incomplete. An absent record does not establish safety or authenticity. Do not use the pilot for treatment or dispensing decisions.
 
 <p>
-  <img src="BatchSakshi/evaluation/screens/start.png" width="23%" alt="Android home screen">
-  <img src="BatchSakshi/evaluation/screens/Camera-reading.png" width="23%" alt="Reviewing a code captured by the camera">
-  <img src="BatchSakshi/evaluation/screens/evidence.png" width="23%" alt="Original bulletin with a highlighted row">
-  <img src="BatchSakshi/evaluation/screens/marathi.png" width="23%" alt="Marathi interface">
+  <img src="BatchSakshi/evaluation/scan11/home11.png" width="23%" alt="Android home screen">
+  <img src="BatchSakshi/evaluation/scan11/reading11.png" width="23%" alt="Reviewing a code captured by the camera">
+  <img src="BatchSakshi/evaluation/scan11/evidence11.png" width="23%" alt="Original bulletin with a highlighted row">
+  <img src="BatchSakshi/evaluation/scan11/mr11.png" width="23%" alt="Marathi interface">
 </p>
 
 ## Try it offline
 
-Install the development-signed APK on an Android 8 or newer test device, enable airplane mode and open **Practice lab**. The demo uses rendered training labels. No account or model download is required.
+Install the development-signed APK on an Android 8 or newer test device and enable airplane mode. Use **Open camera**, **Use photo** or **Type batch**. Check every character before tapping **Check batch**.
+
+- **NOT LISTED HERE** means the code has no matching entry in the bundled index. It says nothing about the medicine's safety.
+- **CHECK CODE** asks you to reread an uncertain number. **UNVERIFIED** warns that the archive check failed or the demo is simulating overdue data.
+- **NEAR MATCH** includes exact codes awaiting pack comparison. Open the source and compare the product, maker and expiry before confirming a **MATCH**.
+
+The **Practice lab** uses rendered training labels and the original nine PDFs to keep the comparison reproducible. No account or model download is required.
 
 | Try | What to look for |
 | --- | --- |
@@ -38,7 +44,7 @@ cd BatchSakshi
 python tools/check_release.py app/build/outputs/apk/pilot/app-pilot.apk
 ```
 
-The app ships with nine PDFs, 481 source records and 480 indexed batch links. [Source checksums](BatchSakshi/evaluation/Evidence/source_index.json) and [validation notes](BatchSakshi/evaluation/Evidence/Validation.md) document the archive. Physical-device testing and independent human review remain open.
+Normal search includes 4,472 batch links from 4,476 rows in nine PDFs and 35 tables. The [CDSCO portal](https://cdscoonline.gov.in/CDSCO/viewPublicNSQDrug) data are saved offline. Practice uses 480 links from 481 PDF rows. [Source checksums](BatchSakshi/evaluation/Evidence/source_index.json) and [validation notes](BatchSakshi/evaluation/Evidence/Validation.md) document the archive. Physical-device testing and independent human review remain open.
 
 ## Project files
 
@@ -50,6 +56,6 @@ The app ships with nine PDFs, 481 source records and 480 indexed batch links. [S
 | [NovYX](NovYX/) | Earlier concept, research, alternative problems and first presentation |
 | [Official](Official/) | Organizer template and problem briefs, including [Final Hour](Official/Incursion2027_Track3_Final_Hour.pdf) |
 
-The [pilot release](https://github.com/chandreomkar/BatchSakshi/releases/tag/v1.0-pilot) holds the APK and original ZIP bundles separately from Git history. Extract the Round 2 bundle to use its complete folder and checksum manifest. Earlier submission notes describe the project at the time each package was made.
+The [original 1.0 release](https://github.com/chandreomkar/BatchSakshi/releases/tag/v1.0-pilot) holds the APK and original ZIP bundles separately from Git history. Extract the Round 2 bundle to use its complete folder and checksum manifest. Earlier submission notes describe the project at the time each package was made.
 
 Built by NovYX at K. K. Wagh Institute of Engineering Education and Research, Nashik. See [acknowledgments](BatchSakshi/README.md#acknowledgments) for sources, prior work and tool disclosures.

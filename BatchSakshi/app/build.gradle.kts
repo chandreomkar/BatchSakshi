@@ -10,8 +10,8 @@ android {
         applicationId = "org.novyx.batchsakshi"
         minSdk = 26
         targetSdk = 37
-        versionCode = 1
-        versionName = "1.0-pilot"
+        versionCode = 2
+        versionName = "1.1-pilot"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
     buildTypes {

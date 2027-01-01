@@ -38,7 +38,7 @@ class Station(app:Application):AndroidViewModel(app){
     var stale by mutableStateOf(false)
     var failed by mutableStateOf(pref.getBoolean("failed",false))
     var verifiedAt by mutableLongStateOf(pref.getLong("verifiedAt",0L))
-    val policy get()=Policy(exercise,stale,failed,library!=null)
+    val policy get()=Policy(exercise,stale,failed,library!=null,indexed=library?.portalRows?.isNotEmpty()==true)
     var notice by mutableStateOf<Notice?>(null)
     var docId by mutableStateOf("")
     var pageNumber by mutableIntStateOf(1)
@@ -47,6 +47,9 @@ class Station(app:Application):AndroidViewModel(app){
     var expiry by mutableStateOf("")
     var second by mutableStateOf("")
     var readings by mutableStateOf(listOf<String>())
+    var clipped by mutableStateOf(false)
+    var clearRead by mutableStateOf(false)
+    var searched by mutableStateOf("")
     var raw by mutableStateOf("")
     var photo by mutableStateOf<Bitmap?>(null)
     var picked by mutableStateOf<Notice?>(null)
@@ -78,7 +81,7 @@ class Station(app:Application):AndroidViewModel(app){
                 library=l;issue=false
                 if(op!="load") {
                     if(op!="verify")failed=false
-                    message=tr("All 10 files verified. Source dates are unchanged.","सर्व १० फाइल तपासल्या. मूळ तारखा बदललेल्या नाहीत.")
+                    message=tr("Offline files verified. Source dates are unchanged.","स्थानिक फाइल तपासल्या. मूळ तारखा बदललेल्या नाहीत.")
                 }
                 verifiedAt=System.currentTimeMillis()
             } catch(e:Exception){
@@ -100,9 +103,11 @@ class Station(app:Application):AndroidViewModel(app){
     private fun log(){
         if(!rememberLog)return
         val top=confirmed?:result.hits.firstOrNull()?.notice
-        val ref=top?.let{"${it.source} p.${it.page} #${it.serial}"}.orEmpty()
+        val ref=top?.let{if(it.portal!=null)"${it.source} #${it.serial}" else "${it.source} p.${it.page} #${it.serial}"}
+            ?:if(result.verdict==Verdict.LOCAL)"Local index through Nov 2026" else ""
         val now=System.currentTimeMillis()
-        val entry=Event(now,confirmed?.code?:input,result.verdict,via,duration,ref,exercise,attempts)
+        val detail=if(result.verdict==Verdict.UNKNOWN && policy.ready)"Check code" else ref
+        val entry=Event(now,confirmed?.code?:searched,result.verdict,via,duration,detail,exercise,attempts)
         history=(listOf(entry)+history.filterNot{it.at==recorded}).take(100)
         recorded=now
         pref.edit().putString("checks",JSONArray().also{a->history.forEach{a.put(it.encode())}}.toString()).apply()
@@ -113,7 +118,7 @@ class Station(app:Application):AndroidViewModel(app){
             .joinToString(","){"\""+it.toString().replace("\"","\"\"")+"\""})
     }
     private fun clear(){
-        photo=null;raw="";readings=emptyList();input="";expiry="";second="";notice=null
+        clipped=false;clearRead=false;searched="";photo=null;raw="";readings=emptyList();input="";expiry="";second="";notice=null
         picked=null;confirmed=null;result=Decision(Verdict.UNKNOWN,emptyList());recorded=0L;duration=0L
         attempts=0;permissionDenied=false;via=""
     }
@@ -153,7 +158,9 @@ class Station(app:Application):AndroidViewModel(app){
     }
     fun captured(b:Bitmap,scans:List<Reading>){
         photo=b;raw=scans.joinToString("\n\n"){it.text}
-        val found=scans.flatMap{it.codes}.distinct()
+        val found=Engine.candidates(scans)
+        clipped=scans.any{it.clipped}
+        clearRead=Engine.reliable(scans)
         readings=(readings+found).distinct()
         input=found.firstOrNull().orEmpty()
         expiry=scans.firstOrNull{it.expiry.isNotBlank()}?.expiry.orEmpty()
@@ -161,10 +168,22 @@ class Station(app:Application):AndroidViewModel(app){
     }
     fun check(extra:String="",choose:Notice?=null,agreed:Boolean=false){
         val db=library?:return
+        // An explicitly pasted label may include its prefix and expiry.
+        if(Regex("""(?i)^\s*(?:BATCH(?:NO)?|LOT|B\.?\s*NO|BCH)[\s:#.-]""").containsMatchIn(input)){
+            val pasted=Engine.parse(input)
+            if(pasted.labelled){
+                input=pasted.codes.first()
+                if(expiry.isBlank())expiry=pasted.expiry
+                if(pasted.codes.size>1)readings=(readings+pasted.codes).distinct()
+            }
+        }
         input=Engine.printed(input)
         if(input.isBlank() && readings.isEmpty())return
+        val reviewed=readings.isEmpty() || (clearRead && readings.all{Engine.printed(it)==input})
         readings=(readings+input).filter{it.isNotBlank()}.distinct()
-        result=Engine.decide(db.rows,readings,policy,extra,choose?.uid,agreed,expiry)
+        val rows=if(exercise) db.rows else db.allRows
+        result=Engine.decide(rows,readings,policy,extra,choose?.uid,agreed,expiry,localChecked=reviewed)
+        searched=Engine.printed(extra).ifEmpty{input}
         confirmed=choose.takeIf{result.verdict==Verdict.MATCH}
         if(extra.isNotBlank()) readings=(readings+Engine.printed(extra)).distinct()
         duration=SystemClock.elapsedRealtime()-started

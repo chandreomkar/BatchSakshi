@@ -80,5 +80,7 @@ with pdf.open(v2/'Benchmark'/'Practice labels.pdf') as doc:
         x,y=33+i%2*266.45,84+i//2*141.75
         rect=pdf.Rect(x,y,x+265.5,y+140.8)
         p.get_pixmap(matrix=pdf.Matrix(3.5,3.5),clip=rect).save(demo/f'A{i+1:02}.png')
+from portal import pin
+pin()
 print('Verified',len(lookup),'records,',len(codes),'links,',matched,'table highlights,',len(info),'PDFs')
 print('SQLite SHA-256',sha(ledger))

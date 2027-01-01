@@ -19,7 +19,21 @@ class Reader {
     fun close(){if(engine.isInitialized())model.close()}
     suspend fun bitmap(b:Bitmap):Reading=suspendCancellableCoroutine{c->
         model.process(InputImage.fromBitmap(b,0)).addOnSuccessListener {
-            if(c.isActive)c.resume(Engine.parse(it.text))
+            if(c.isActive){
+                val parsed=Engine.parse(it.text)
+                // A cropped number can look consistent on both frames. Check the bounds of its digits.
+                val clipped=it.textBlocks.any{block -> block.lines.any{line ->
+                    line.elements.any { element ->
+                        val box=element.boundingBox
+                        val piece=Engine.key(element.text)
+                        box!=null && piece.any(Char::isDigit) &&
+                            (box.left<=b.width*0.018f || box.right>=b.width*0.982f ||
+                                box.top<=b.height*0.012f || box.bottom>=b.height*0.988f) &&
+                            parsed.codes.any{code->Engine.key(code).contains(piece) || piece.contains(Engine.key(code))}
+                    }
+                }}
+                c.resume(parsed.copy(clipped=clipped))
+            }
         }.addOnFailureListener{if(c.isActive)c.resumeWithException(it)}
             .addOnCanceledListener{c.cancel()}
     }

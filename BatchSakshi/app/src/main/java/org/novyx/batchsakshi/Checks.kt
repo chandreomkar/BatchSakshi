@@ -26,7 +26,9 @@ import java.util.Locale
         Txt(tr("Read on this device","फोनने वाचलेला मजकूर"),19,Ink,Bold)
         if(readings.isEmpty())Hint(tr("No clear code. Enter it or retake the photo.","क्रमांक स्पष्ट नाही. टाइप करा किंवा पुन्हा फोटो घ्या."),true)
         else {
-            Gap(6);Txt(tr("Check each character against the pack.","पॅकवरील प्रत्येक अक्षर तपासा."),14,Grey)
+            Gap(6)
+            if(clipped)Hint(tr("The number may be cut off. Centre the whole batch line or enter it manually.","क्रमांक कापला गेला असू शकतो. पूर्ण क्रमांक मध्यभागी घ्या किंवा हाताने लिहा."),true)
+            else Txt(tr("Check each character against the pack.","पॅकवरील प्रत्येक अक्षर तपासा."),14,Grey)
             if(readings.size>1){
                 Gap(8)
                 Txt(tr("All readings will be searched.","सर्व क्रमांक तपासले जातील."),14,Gold,Bold)
@@ -55,17 +57,19 @@ import java.util.Locale
         TextButton({open=!open}){Text(tr("Recognized text","वाचलेला मजकूर"));Glyph(if(open)Ic.ExpandLess else Ic.ExpandMore)}
         if(open)Panel{Txt(raw,14)}
     }
-    if(!exercise)Hint(tr("Search covers nine historical notices. Missing entries will remain unverified.","नऊ जुन्या सूचनांमध्ये शोध घेतला जाईल. न सापडलेल्या नोंदी अप्रमाणित राहतील."),true)
+    if(!exercise)Hint(tr("Searches saved CDSCO reports through Nov 2026. No live check.","नोव्हेंबर २०२६ पर्यंतच्या जतन केलेल्या नोंदी तपासल्या जातील. थेट अपडेट नाही."),true)
 }
 fun Station.guidance(v:Verdict)=when(v){
     Verdict.MATCH->tr("The details you confirmed match a saved alert. Show the original notice to a pharmacist.","तुम्ही तपासलेले तपशील जतन केलेल्या सूचनेशी जुळतात. औषधतज्ज्ञांना मूळ सूचना दाखवा.")
     Verdict.NEAR->tr("A possible alert needs review. Check the product, maker and expiry on the pack.","संभाव्य सूचना सापडली. पॅकवरील औषध, उत्पादक आणि मुदत तपासा.")
     Verdict.ABSENT->tr("The rechecked code is absent from this practice list only. This cannot establish safety or authenticity.","पुन्हा तपासलेला क्रमांक फक्त या सराव यादीत नाही. यामुळे सुरक्षितता किंवा अस्सलपणा सिद्ध होत नाही.")
+    Verdict.LOCAL->tr("No matching batch in the saved index. Newer or missing alerts may exist. This does not confirm safety or authenticity.","जतन केलेल्या यादीत ही बॅच सापडली नाही. नवीन सूचना असू शकतात. यामुळे सुरक्षितता किंवा अस्सलपणा सिद्ध होत नाही.")
     Verdict.UNKNOWN->when{
         failed->tr("Archive update failed. Check the original source before drawing a conclusion.","संग्रह अद्ययावत झाला नाही. मूळ सूचना तपासा.")
-        !policy.canExclude->tr("The saved list is too old to rule out an alert. Check current official notices.","जुनी यादी अपुरी आहे. नवीन अधिकृत सूचना तपासा.")
-        readings.size>1 || !Engine.eligible(input)->tr("The readings are unclear or disagree. Check the label again.","क्रमांक अस्पष्ट आहेत किंवा जुळत नाहीत. पुन्हा तपासा.")
-        else ->tr("No candidate yet. Independently retype the code from the label.","संभाव्य नोंद सापडली नाही. पॅक पाहून पुन्हा क्रमांक टाइप करा.")
+        !policy.ready->tr("The saved list is overdue or unavailable. Check current official notices.","जुनी यादी अपुरी आहे. नवीन अधिकृत सूचना तपासा.")
+        !Engine.eligible(input)->tr("Part of this code is unclear. Enter the full batch number printed on the pack.","क्रमांक अपूर्ण आहे. पॅकवरील संपूर्ण बॅच क्रमांक टाइप करा.")
+        readings.size>1->tr("Different codes were read. Type the printed batch again to check which one is correct.","वेगवेगळे क्रमांक वाचले. पॅकवरील बॅच पुन्हा लिहा.")
+        else ->tr("Check the reading. Type the batch again from the pack to finish this search.","संभाव्य नोंद सापडली नाही. पॅक पाहून पुन्हा क्रमांक टाइप करा.")
     }
 }
 fun verdictColors(v:Verdict)=when(v){
@@ -95,29 +99,48 @@ fun verdictColors(v:Verdict)=when(v){
 @Composable fun Results(m:Station)=with(m){
     val v=result.verdict
     val (fg,bg)=verdictColors(v)
-    val desc=guidance(v)
+    val desc=if(v==Verdict.NEAR && result.hits.any{it.why==Why.EXACT})
+        tr("The batch number is listed. Compare the product, maker and expiry before confirming a match.","बॅच क्रमांक यादीत आहे. पुष्टी करण्यापूर्वी औषध, उत्पादक आणि मुदत तपासा.")
+        else guidance(v)
+    val retry=v==Verdict.UNKNOWN && policy.ready
+    val title=when{
+        retry -> tr("CHECK CODE","क्रमांक तपासा")
+        v==Verdict.LOCAL ->tr(v.label,"यादीत नाही")
+        else ->v.label
+    }
     Panel(bg,17){
         Row(verticalAlignment=Alignment.CenterVertically){
             Glyph(when(v){Verdict.MATCH->Ic.Report;Verdict.NEAR->Ic.WarningAmber;else->Ic.Info},fg,26)
-            Space(9);Txt(v.label,22,fg,FontWeight.ExtraBold,Modifier.weight(1f));Speak(m,desc)
+            Space(9);Txt(title,if(v==Verdict.LOCAL)19 else 22,fg,FontWeight.ExtraBold,Modifier.weight(1f));Speak(m,desc)
         }
         Txt(desc,15,fg,FontWeight.Medium)
         Gap()
         Row(verticalAlignment=Alignment.CenterVertically){
-            Txt(confirmed?.code?:input,17,fg,Bold,Modifier.weight(1f),true)
+            Txt(confirmed?.code?:searched,17,fg,Bold,Modifier.weight(1f),true)
             Glyph(Ic.Timer,fg,16);Space(5);Txt(elapsed(duration),14,fg,Bold)
         }
     }
     Gap(11)
-    if(v==Verdict.UNKNOWN && policy.canExclude && readings.size==1 && Engine.eligible(input)){
+    if(retry && (readings.size==1 || !exercise) && Engine.eligible(input)){
         Action(tr("Re-enter from label","पॅक पाहून पुन्हा लिहा"),Ic.Keyboard){verify(null)}
         Gap(12)
     }
-    Txt(tr("Feb, May & Jun 2025  ·  9 local bulletins","फेब्रु., मे व जून २०२५  ·  ९ सूचना"),13,Grey,FontWeight.Medium)
+    if(exercise)Txt(tr("Feb, May & Jun 2025  ·  9 local bulletins","फेब्रु., मे व जून २०२५  ·  ९ सूचना"),13,Grey,FontWeight.Medium)
+    else {
+        Txt(tr("4,472 batch links   ·   Through Nov 2026","४,४७२ बॅच संदर्भ   ·   नोव्हेंबर २०२६ पर्यंत"),14,Ink,Bold)
+        Gap(3)
+        Txt(tr("9 PDFs and 35 saved CDSCO tables. Coverage is incomplete.","९ PDF आणि ३५ जतन केलेले तक्ते. सर्व सूचना उपलब्ध नाहीत."),13,Grey)
+        if(v==Verdict.LOCAL){
+            Gap(12)
+            Hint(tr("Compare the number above with the pack. Check current notices with a pharmacist.","वरील क्रमांक पॅकशी जुळतो का ते पहा. नवीन सूचना औषधतज्ज्ञांसोबत तपासा."),true)
+            Gap(10)
+            PortalLink(m)
+        }
+    }
     if(!policy.canExclude && result.hits.isNotEmpty()){
         Gap(9); Hint(when{failed->tr("Update rejected. Earlier warnings retained.","फाइल नाकारली. जुन्या सूचना जतन केल्या.")
             stale->tr("Overdue check simulated. Known alerts stay visible.","जुन्या यादीचा सराव. आधीच्या सूचना दिसत राहतील.")
-            else->tr("Old list. Check current notices with a pharmacist.","जुनी यादी. औषधतज्ज्ञांकडे नवीन सूचना तपासा.")},true)
+            else->tr("Offline snapshot. Check current notices with a pharmacist.","ऑफलाइन संग्रह. औषधतज्ज्ञांकडे नवीन सूचना तपासा.")},true)
     }
     val found=result.hits.sortedByDescending{it.notice.uid==confirmed?.uid}
     if(found.isNotEmpty()){
@@ -126,6 +149,10 @@ fun verdictColors(v:Verdict)=when(v){
         Txt(tr("Source records ($count)","मूळ नोंदी ($count)"),18,Ink,Bold)
         if(found.size>1)Txt(tr("Compare all ${found.size} possible batch links.","सर्व ${found.size} संभाव्य नोंदी तपासा."),14,Grey)
         found.forEach{hit->Gap(10);RecordCard(this@with,hit)}
+    }
+    if(retry){
+        Gap(10)
+        Action(tr("Scan again","पुन्हा स्कॅन करा"),Ic.PhotoCamera,alt=true){start("Camera",true)}
     }
     Gap(15)
     Action(tr("New check","नवीन तपासणी"),Ic.CenterFocusStrong){back()}
@@ -158,13 +185,15 @@ fun verdictColors(v:Verdict)=when(v){
         if(n.reason.isNotBlank()){Gap(6);Txt(n.reason,14,Fire,FontWeight.Medium)}
         Gap(12);HorizontalDivider(color=Line);Gap(11)
         Txt(n.type+" · "+n.period,14,Ink,Bold)
-        Txt(tr("Page ${n.page}   /   Row ${n.serial}","पान ${n.page}   /   नोंद ${n.serial}"),13,Grey)
-        if(!n.complete) {Gap(7);Txt(tr("Source details are incomplete. Keep this warning open.","माहिती अपुरी आहे. सूचना लक्षात ठेवा."),13,Gold,Bold)}
+        if(n.portal!=null)Txt(n.portal.lab,13,Grey)
+        else Txt(tr("Page ${n.page}   /   Row ${n.serial}","पान ${n.page}   /   नोंद ${n.serial}"),13,Grey)
+        if(!n.complete) {Gap(7);Txt(tr("This record needs further review. Keep the warning open.","माहिती अपुरी आहे. सूचना लक्षात ठेवा."),13,Gold,Bold)}
         if(expiry.isNotBlank() && n.month!="" && Engine.month(expiry)!=n.month){
             Gap(6);Txt(tr("Expiry differs or could not be read. Recheck it.","मुदत जुळत नाही. पुन्हा तपासा."),14,Fire,Bold)
         }
         Gap(12)
-        Action(tr("Open original PDF","मूळ PDF उघडा"),Ic.PictureAsPdf,alt=true){pdf(n.source,n)}
+        if(n.portal==null)Action(tr("Open original PDF","मूळ PDF उघडा"),Ic.PictureAsPdf,alt=true){pdf(n.source,n)}
+        else Action(tr("View saved record","जतन केलेली नोंद पहा"),Ic.Description,alt=true){pdf(n.source,n)}
         if(n.complete && confirmed==null){
             Gap(8)
             Action(tr("Compare with pack","पॅकशी तुलना करा"),Icons.AutoMirrored.Rounded.FactCheck){verify(n)}

@@ -188,7 +188,7 @@ class MainActivity:ComponentActivity(){
             Column(Modifier.weight(1f)){
                 Row(verticalAlignment=CenterVertically){Glyph(Ic.CloudOff,Mint,17);Space(7);Txt(tr("OFFLINE","ऑफलाइन"),12,Mint,Bold)}
                 Gap(10);Txt(tr("Scan a label","लेबल स्कॅन करा"),25,White,Bold)
-                Gap(5);Txt(tr("Keep the batch number and expiry in view.","बॅच क्रमांक आणि मुदत दिसू द्या."),14,Color(0xFFD4E9E3))
+                Gap(5);Txt(tr("Fill the frame with the batch number and expiry.","बॅच क्रमांक आणि मुदत दिसू द्या."),14,Color(0xFFD4E9E3))
             }
             Space(10)
             Box(Modifier.size(93.dp),contentAlignment=Alignment.Center){
@@ -210,14 +210,14 @@ class MainActivity:ComponentActivity(){
         Row(verticalAlignment=CenterVertically){
             BoxIcon(Ic.Inventory2);Space()
             Column(Modifier.weight(1f)){
-                Txt(tr("9 saved bulletins","९ जतन केलेल्या सूचना"),16,Ink,Bold)
-                Txt(tr("Feb, May & Jun 2025  ·  481 records","फेब्रु., मे व जून २०२५  ·  ४८१ नोंदी"),13,Grey)
+                Txt(tr("4,472 batch links","४,४७२ बॅच संदर्भ"),16,Ink,Bold)
+                Txt(tr("CDSCO  ·  Jan 2025 to Nov 2026","CDSCO  ·  जाने. २०२५ ते नोव्हें. २०२६"),13,Grey)
             }
             IconButton({go(Screen.LIBRARY)}){Glyph(Icons.AutoMirrored.Rounded.ArrowForward,Teal,22,tr("Open notices","सूचना उघडा"))}
         }
         Gap(12)
         Hint(if(failed)tr("Import rejected. Earlier alerts remain available.","नवीन फाइल नाकारली. जुन्या सूचना उपलब्ध आहेत.")
-             else tr("Historical data. Missing alerts cannot establish medicine safety.","जुना संग्रह. यादीत नाव नसले तरी औषध सुरक्षित असल्याची खात्री नाही."),true)
+             else tr("Partial offline index. A missing result cannot establish safety.","अपूर्ण संग्रह. यादीत नाव नसले तरी औषध सुरक्षित असल्याची खात्री नाही."),true)
     }
     Gap(10)
     LineItem(Ic.Science,tr("Practice lab","सराव"),tr("Try 10 labels with on-device OCR","फोनवर १० लेबल वाचून पाहा")){go(Screen.TRAINING)}

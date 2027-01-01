@@ -1,14 +1,16 @@
 # BatchSakshi • NovYX
 
-**An offline Android prototype for reviewing medicine batch alerts.** A worker can scan a label, choose an existing image or enter the batch number. The app searches a local CDSCO archive and opens the original PDF with the matching row highlighted. English and Marathi are available on every main screen. The source records retain their original language.
+**An offline Android prototype for reviewing medicine batch alerts.** A worker can scan a label, choose an existing image or enter the batch number. The app searches a local CDSCO archive and opens a highlighted PDF row or saved reporting table entry. English and Marathi are available on every main screen. The source records retain their original language.
 
 Built for INCURSION 2027, Final Hour FH-2, by NovYX, K. K. Wagh Institute of Engineering Education and Research, Nashik.
 
-**Use for supervised demonstration only.** The collection covers February, May and June 2025. This prototype cannot certify a medicine or support a treatment or dispensing decision. A missing entry proves neither safety nor authenticity. Consult current official sources and qualified staff.
+**Use for supervised demonstration only.** The 1.1 collection includes selected CDSCO bulletins and public portal reports from January 2025 to November 2026. It is incomplete. This prototype cannot certify a medicine or support a treatment or dispensing decision. A missing entry proves neither safety nor authenticity. Consult current official sources and qualified staff.
 
 ## Try the app
 
 Install the supplied pilot APK on an Android 8.0 or later test device. The pilot uses a local development signature. Launch it with airplane mode enabled and Wi-Fi off. No account, cloud model, API key, server or first-run OCR download is required.
+
+For a regular check, open the camera or type a batch. The 1.1 pilot distinguishes a completed local search (**NOT LISTED HERE**) from a number needing review (**CHECK CODE**) and an archive failure (**UNVERIFIED**). See [the 1.1 checks and limitations](evaluation/Scan-1.1.md). The practice sequence below uses the original PDF-only reference set.
 
 1. Open **Practice lab** and choose A01. The app decodes a rendered label with the same on-device text recognizer used by the camera. Compare the displayed code to the label before pressing **Check batch**.
 2. Open the original June central PDF. Page 3 highlights row 26. Both IEW-1487C and IEW-1487B belong to this record. Return and tap **Compare with pack**. Re-enter the code from the label and confirm the three identity fields only if they agree.
@@ -17,7 +19,7 @@ Install the supplied pilot APK on an Android 8.0 or later test device. The pilot
 5. For camera practice, print the [label sheet](evaluation/Benchmark/Practice%20labels.pdf) and select **Scan a practice pack**. Keep the full label, including the word Batch and the expiry prefix, in the frame. Tap to focus and hold steady until both readings finish. Only use controlled training materials.
 6. The regular home screen always treats the archive as historical. Try manual entry with 05240198 and 5240198. A missing leading zero produces a possible warning. It cannot be silently confirmed. The February spurious notice has a maker under investigation, so confirmation remains unavailable.
 7. **History** is opt-in. All checks stay on the device until you choose export. The CSV uses an id: prefix to protect leading zeros in spreadsheets. Clearing the log leaves any external CSV copies untouched. Never enter patient details.
-8. **Notices** supports local search and PDF zoom, paging and scrolling. The archive includes three records without a usable batch code. They are visible in the PDFs. Keyword search operates on the 480 indexed batch links.
+8. **Notices** supports local search and PDF zoom, paging and scrolling. Keyword search covers 4,472 indexed batch links. Three PDF rows and ten portal records have no indexed numeric or alphanumeric batch code.
 
 ## Build locally
 
@@ -44,17 +46,17 @@ For the Android tests, use a separate test emulator with airplane mode enabled. 
 |---|---|
 | Reader.kt and Camera.kt | CameraX frame analysis, two readings, selected photo decoding, EXIF rotation and bundled Latin-script ML Kit OCR. Camera and photo paths fall back to manual entry. |
 | Engine.kt | Preserves exact printed forms. Tests variants without collapsing source identities. Handles letter and digit confusion, punctuation, masked characters and a one-character difference for longer identifiers. |
-| Vault.kt | Verifies pinned SHA-256 digests before reading the portable SQLite index and nine PDFs. A separate directory stages a replacement. An atomic pointer switches only after validation. |
+| Vault.kt | Verifies pinned SHA-256 digests before reading the portable SQLite index, nine PDFs and saved portal data. A separate directory stages a replacement. An atomic pointer switches only after validation. |
 | Station.kt | Holds the current check, timers, operator confirmation, screen state and optional local history. |
 | MainActivity.kt, Checks.kt and Library.kt | Compose views, language selection, status guidance, evidence pages, training and CSV export. Spoken guidance uses an installed offline system voice if available. |
 
-On startup the app reads the verified SQLite rows into memory. This is a deliberate small-dataset design. Search compares every retained reading with all 480 code links. Product, maker and expiry confirmation is operator-assisted. An explicit expiry conflict blocks MATCH. A missing or unknown source identity stays unresolved. A local clock records elapsed time through confirmation, including retries in the same check. Starting another check resets that timer.
+On startup the app reads the verified SQLite rows into memory. This is a deliberate small-dataset design. Normal search compares retained readings against 4,472 batch links. Practice searches 480 PDF links. Product, maker and expiry confirmation is operator-assisted. An explicit expiry conflict blocks MATCH. A missing or unknown source identity stays unresolved. A local clock records elapsed time through confirmation, including retries in the same check. Starting another check resets that timer.
 
-The current archive has no live update service. Backups are pinned to this build and can only restore the same release. To rehearse failure handling, run `python tools/backup.py`, transfer the two generated ZIPs from build/backups to the test phone, and use **Notices → Import backup**. The damaged test fixture should fail. An older positive remains visible. Use **Restore bundled copy** to recover. A successful file check never changes publication dates. Secure distribution of newer releases remains future work.
+The current archive has no live update service. Backups restore the pinned PDFs and SQLite index. The portal snapshot is read directly from the installed app and is never replaced by an external ZIP. To rehearse failure handling, run `python tools/backup.py`, transfer the two generated ZIPs from build/backups to the test phone, and use **Notices → Import backup**. The damaged test fixture should fail. An older positive remains visible. Use **Restore bundled copy** to recover. A successful file check never changes publication dates. Secure distribution of newer releases remains future work.
 
 ## Reproduce the data
 
-The build already contains the offline assets. The [technical record](evaluation/Evidence/Validation.md) documents the separate desktop pipeline and the original held-out month. To reproduce the nine-document import, make a disposable copy, install the pinned dependencies in evaluation/Evidence/requirements.txt, run reproduce.py from that directory and run `python tools/prepare.py` from the project root. The latter uses PyMuPDF for page geometry and renders the training sheet. Then run `python tools/check_release.py` and rebuild the APK. Changes to the assets change the pinned file digests. Use the guarded CSV when working in a spreadsheet.
+The build already contains the offline assets. The app reads `portal.json` without any network request. The optional build-host command `python tools/portal.py` creates a new snapshot of the specified public report months using a local response cache in `build/cdsco`. Changes at the source may affect a later export. Recheck counts and sources before distributing a replacement. The [technical record](evaluation/Evidence/Validation.md) documents the separate desktop pipeline and the original held-out month. To reproduce the nine-document import, make a disposable copy, install the pinned dependencies in evaluation/Evidence/requirements.txt, run reproduce.py from that directory and run `python tools/prepare.py` from the project root. The latter uses PyMuPDF for page geometry and renders the training sheet. Then run `python tools/check_release.py` and rebuild the APK. Changes to the assets change the pinned file digests. Use the guarded CSV when working in a spreadsheet.
 
 ## Evaluation
 

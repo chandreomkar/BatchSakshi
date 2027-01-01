@@ -44,6 +44,24 @@ class OfflineTest {
             assertEquals(exp,l.rows.single{it.code==code}.month)
         }
     }
+    @Test fun portalScope(){
+        val l=testVault().load()
+        assertEquals(4472,l.allRows.size)
+        assertEquals(3992,l.portalRows.size)
+        val normal=Policy(indexed=true)
+        fun lookup(value:String)=Engine.decide(l.allRows,listOf(value),normal,localChecked=true)
+        val saved=lookup("PSV-02/26")
+        assertEquals(Verdict.NEAR,saved.verdict)
+        assertEquals("Nov-2026",saved.hits.first().notice.period)
+        assertTrue(saved.hits.first().notice.complete)
+        assertTrue(l.rows.none{it.code=="PSV-02/26"})
+        assertFalse(lookup("1630T092").hits.first().notice.complete)
+        assertEquals(Verdict.LOCAL,lookup("26861295").verdict)
+        assertEquals(5,lookup("TST2301").hits.count{it.why==Why.EXACT})
+        assertEquals(Verdict.NEAR,lookup("5240198").verdict)
+        assertTrue(l.portalRows.any{it.code=="03BF2260" && it.raw.startsWith("03BF226")})
+        assertTrue(l.portalRows.all{it.portal!=null && it.key==Engine.key(it.code)})
+    }
     @Test fun galleryDecode(){
         val file=File(context.cacheDir,"test-label.png")
         context.assets.open("training/A04.png").use{input->file.outputStream().use{input.copyTo(it)}}

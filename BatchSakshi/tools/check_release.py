@@ -22,6 +22,23 @@ with sqlite3.connect(file.as_uri()+'?mode=ro',uri=True) as db:
     assert db.execute("select count(*) from rows where source='feb_state' and serial between 37 and 40 and month=''").fetchone()[0]==4
     assert db.execute("select count(*) from rows where source='feb_state' and serial=35 and month='' and expiry like '%36%'").fetchone()[0]==1
     assert db.execute("select count(*) from ids join rows using(source,serial) where (printed_id,month) in (('DFP-2403','2025-12'),('AT24034149','2026-02'),('LGN05/186/08','2026-04'))").fetchone()[0]==3
+portal=assets/'portal.json'
+meta=info['portal']
+assert digest(portal)==meta['sha256']
+tables=json.loads(portal.read_bytes())
+assert len(tables)==meta['tables']==35 and meta['latest']=='Nov-2026'
+assert len({(s['month'],s['kind']) for s in tables})==len(tables)
+records=[r for t in tables for r in t['rows']]
+assert len(records)==meta['rows']==3995 and sum(not r['codes'] for r in records)==meta['unindexed']==10
+links=[code for r in records for code in r['codes']]
+assert all(isinstance(code,str) and code for code in links) and len(links)==meta['links']==3992
+assert 'PSV-02/26' in links and '26861295' not in links and '03BF2260' in links
+assert all(not r['confirm'] for t in tables if t['kind']=='spurious' for r in t['rows'])
+for t in tables:
+    assert t['url'].startswith('https://cdscoonline.gov.in/CDSCO/filtered')
+    assert len(t['sha256'])==64
+    assert all(isinstance(r['raw'],str) and r['row']==i for i,r in enumerate(t['rows'],1))
+print('Verified 35 portal tables, 3,995 source records, 3,992 batch links.')
 print('Checked 9 PDFs, 481 source records and highlight positions, 480 code links, dates, zeros and shared identity.')
 if len(sys.argv)>1:
     apk=Path(sys.argv[1])

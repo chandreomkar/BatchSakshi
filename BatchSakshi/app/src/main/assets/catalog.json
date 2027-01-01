@@ -83,5 +83,13 @@
       "url": "https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2018/UploadAlertsFiles/md%20Cosmetics%20declared%20as%20Spurious%20for%20the%20Month%20of%20February-2025.pdf",
       "sha256": "5d53f397889321163e89831f85fe2006c1f12d8f9486e945ed32ad2df362cda8"
     }
-  ]
+  ],
+  "portal": {
+    "sha256": "a703c2d6cc88f1f2186b304f78c6a153e3511b1e8573b25e1399ea4461957c98",
+    "tables": 35,
+    "rows": 3995,
+    "links": 3992,
+    "unindexed": 10,
+    "latest": "Nov-2026"
+  }
 }

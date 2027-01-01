@@ -30,38 +30,86 @@ fun stamp(ms:Long)=SimpleDateFormat("dd MMM yyyy · HH:mm", Locale.ENGLISH).form
     var q by remember{mutableStateOf("")}
     Txt(tr("Saved notices","जतन केलेल्या सूचना"),25,Ink,Bold)
     Gap(7)
-    Txt(tr("9 PDFs   •   481 source rows   •   480 batch links","९ PDF   •   ४८१ नोंदी   •   ४८० बॅच संदर्भ"),14,Grey)
+    Txt(tr("9 PDFs + 35 tables   •   4,472 batch links","९ PDF + ३५ तक्ते   •   ४,४७२ बॅच संदर्भ"),14,Grey)
     Gap(13)
     OutlinedTextField(q,{q=it.take(50)},leadingIcon={Glyph(Ic.Search)},modifier=Modifier.fillMaxWidth(),singleLine=true,
         placeholder={Text(tr("Product, maker or batch","औषध, उत्पादक किंवा बॅच"))},shape=Small,
         colors=OutlinedTextFieldDefaults.colors(unfocusedContainerColor=White,unfocusedBorderColor=Line,focusedContainerColor=White))
     Gap()
     if(q.isNotBlank()){
-        val found=archive.rows.filter{n->listOf(n.product,n.maker,n.code,n.key).any{it.contains(q.trim(),true)}}.take(50)
+        val query=q.trim()
+        val key=Engine.key(query)
+        val found=archive.allRows.filter{n->listOf(n.product,n.maker,n.code,n.key,n.portal?.brand.orEmpty()).any{it.contains(query,true)}
+            || (key.isNotBlank() && n.key.contains(key))}.sortedByDescending{it.key==key}.take(50)
         Txt(tr("Matching links · up to 50 shown","जुळणारे संदर्भ · जास्तीत जास्त ५०"),14,Grey)
         if(found.isEmpty())Hint(tr("No search result. Use the batch checker to review variations.","नोंद सापडली नाही. इतर शक्यता तपासण्यासाठी बॅच तपासा."),true)
         found.forEach{n->LineItem(Ic.Description,n.code+" · "+n.period,n.product){pdf(n.source,n)}}
     }else{
         Panel{
             Txt(tr("Offline archive","ऑफलाइन संग्रह"),17,Ink,Bold)
-            Gap(5);Txt(tr("Last source release included • 18 Jul 2025","संग्रहातील शेवटची प्रसिद्धी • १८ जुलै २०२५"),14,Grey)
+            Gap(5);Txt(tr("Latest reporting month • Nov 2026","शेवटचा महिना • नोव्हेंबर २०२६"),14,Grey)
             Txt(tr("Local file check • ","फोनवरील फाइल तपासणी • ")+stamp(verifiedAt),13,Grey)
             Gap(12);Hint(if(failed)tr("Rejected import. Last valid files retained.","नवीन फाइल नाकारली. आधीच्या फाइल जतन केल्या.")
                 else tr("No live sync. A file check verifies integrity only. Newer alerts may exist.","थेट अपडेट नाही. फक्त फाइल तपासली आहे. नवीन सूचना असू शकतात."),true)
             Gap(12);Action(tr("Verify local files","फाइल तपासा"),Ic.VerifiedUser,alt=true){manage("verify")}
         }
+        Gap(12)
+        Txt(tr("Search above to find records in the 35 saved portal tables and nine PDFs.","३५ तक्ते आणि नऊ PDF मधील नोंदी वर शोधा."),14,Grey)
+        Gap(10);PortalLink(m)
         Gap(18);Txt(tr("Original CDSCO PDFs","मूळ CDSCO PDF"),17,Ink,Bold)
         archive.sources.sortedBy{when(it.id.take(3)){"jun"->0;"may"->1;else->2}}.forEach{d->
             LineItem(Ic.PictureAsPdf,d.title,tr("${d.count} entries   ·   ${d.pages} pages","${d.count} नोंदी   ·   ${d.pages} पाने")){pdf(d.id)}
             HorizontalDivider(color=Line)
         }
         Gap(16);Txt(tr("Restore this release","मूळ संग्रह पुन्हा जोडा"),17,Ink,Bold)
-        Gap(6);Txt(tr("Import a matching NovYX backup ZIP. Unknown releases and changed files are rejected. This cannot refresh source dates.","याच आवृत्तीची NovYX ZIP निवडा. बदललेल्या फाइल नाकारल्या जातील. मूळ तारखा बदलणार नाहीत."),14,Grey)
+        Gap(6);Txt(tr("Import a matching NovYX PDF archive backup. Portal tables stay bundled with the app. Unknown releases and changed files are rejected. This cannot refresh source dates.","याच आवृत्तीची NovYX ZIP निवडा. बदललेल्या फाइल नाकारल्या जातील. मूळ तारखा बदलणार नाहीत."),14,Grey)
         Gap();Action(tr("Import backup","बॅकअप निवडा"),Ic.FileOpen,alt=true){pick.launch(arrayOf("application/zip","application/x-zip-compressed"))}
         Gap(8);Action(tr("Restore bundled copy","मूळ प्रत परत मिळवा"),Ic.Restore,alt=true){manage("restore")}
     }
 }
+@Composable fun PortalLink(m:Station){
+    val ctx=LocalContext.current
+    Action(m.tr("Open CDSCO online","CDSCO संकेतस्थळ उघडा"),Ic.Language,alt=true){
+        runCatching{
+            val uri=android.net.Uri.parse("https://cdscoonline.gov.in/CDSCO/viewPublicNSQDrug")
+            ctx.startActivity(android.content.Intent(android.content.Intent.ACTION_VIEW,uri))
+        }.onFailure{m.message=m.tr("Open the CDSCO portal in a browser.","ब्राउझरमध्ये CDSCO संकेतस्थळ उघडा.")}
+    }
+}
+@Composable private fun PortalPage(m:Station,n:Notice)=with(m){
+    val info=requireNotNull(n.portal)
+    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(20.dp)){
+        Txt(tr("Saved CDSCO record","जतन केलेली CDSCO नोंद"),22,Ink,Bold)
+        Gap(6)
+        Txt(n.type+"   ·   "+info.period,15,Teal,Bold)
+        Gap()
+        Panel{
+            val fields=listOf(
+                tr("Batch as published","मूळ बॅच क्रमांक") to n.raw,
+                tr("Product","औषध") to n.product,
+                tr("Brand","ब्रँड") to info.brand.takeUnless{it=="NA"}.orEmpty(),
+                tr("Manufacturer name","उत्पादकाचे नाव") to info.makerName,
+                tr("Manufactured by","उत्पादक") to n.maker,
+                tr("Manufactured","निर्मिती") to info.made,
+                tr("Expiry","मुदत") to n.expiry,
+                tr("Reported finding","नोंदवलेला निष्कर्ष") to n.reason,
+                tr("Remarks","शेरा") to info.remarks,
+                tr("Firm reply","कंपनीचे उत्तर") to info.reply,
+                tr("Reporting source","नोंद करणारी संस्था") to listOf(info.agency,info.lab).filter{it.isNotBlank()}.joinToString(" / ")
+            )
+            for((name,value) in fields)if(value.isNotBlank()){
+                Txt(name,13,Grey);Txt(value,15,Ink,Bold);Gap(9)
+            }
+        }
+        Gap()
+        Hint(tr("Saved table row ${n.serial}. To check online, select ${info.period} and All reporting sources on the CDSCO portal. No batch code is sent.","जतन केलेली नोंद ${n.serial}. CDSCO वर ${info.period} आणि सर्व स्रोत निवडा. बॅच क्रमांक पाठवला जात नाही."))
+        Gap()
+        PortalLink(m)
+    }
+}
 @Composable fun EvidencePage(m:Station)=with(m){
+    val selected=notice
+    if(selected?.portal!=null){PortalPage(m,selected);return@with}
     val archive=library?:return@with
     val doc=archive.sources.first{it.id==docId}
     var zoom by remember {mutableFloatStateOf(1f)}
@@ -152,7 +200,7 @@ fun stamp(ms:Long)=SimpleDateFormat("dd MMM yyyy · HH:mm", Locale.ENGLISH).form
             Panel{
                 Row(verticalAlignment=Alignment.CenterVertically){
                     Txt(e.batch,17,Ink,Bold,Modifier.weight(1f),true)
-                    Txt(e.verdict.label,13,verdictColors(e.verdict).first,Bold)
+                    Txt(if(e.ref=="Check code")tr("CHECK CODE","क्रमांक तपासा") else e.verdict.label,13,verdictColors(e.verdict).first,Bold)
                 }
                 Gap(6);Txt(stamp(e.at)+"   ·   "+elapsed(e.ms),13,Grey)
                 Txt((if(e.exercise)tr("Practice · ","सराव · ")else "")+e.via+"  "+e.ref,13,Grey)
@@ -165,13 +213,13 @@ fun stamp(ms:Long)=SimpleDateFormat("dd MMM yyyy · HH:mm", Locale.ENGLISH).form
         dismissButton={TextButton({confirm=false}){Text(tr("Cancel","रद्द"))}})
 }
 @Composable fun About(m:Station)=with(m){
-    Panel(Ocean){Txt("BatchSakshi",25,White,Bold);Txt("NovYX    /    FH-2    /    1.0 pilot",14,Mint)}
+    Panel(Ocean){Txt("BatchSakshi",25,White,Bold);Txt("NovYX    /    FH-2    /    1.1 pilot",14,Mint)}
     Gap();Hint(tr("Training prototype. Check the original bulletin with a pharmacist. Never use these results to change treatment.","सरावासाठी नमुना. मूळ सूचना औषधतज्ज्ञांसोबत तपासा. या निकालावरून उपचार बदलू नका."),true)
     Gap()
     Verdict.entries.forEach{v->Txt(v.label,16,verdictColors(v).first,Bold)
         Txt(if(v==Verdict.UNKNOWN)tr("A reliable answer needs clearer input or newer coverage.","खात्रीसाठी स्पष्ट क्रमांक किंवा नवीन यादी आवश्यक आहे.") else guidance(v),14,Grey);Gap()}
     Txt(tr("Source limits","संग्रहाच्या मर्यादा"),18,Ink,Bold)
-    Gap(5);Txt(tr("NSQ means Not of Standard Quality. Spurious notices are separate and may include investigations. A notice alone is not a recall order. Three rows lack usable batch codes. Only the nine saved files are searched.","NSQ म्हणजे दर्जाच्या निकषांमध्ये अपयश. बनावट औषधांबद्दलच्या सूचना वेगळ्या आहेत. चौकशी सुरू असू शकते. सूचना म्हणजे परत मागवण्याचा आदेश नाही. तीन नोंदींत क्रमांक नाही. फक्त नऊ फाइल तपासल्या जातात."),14,Grey)
+    Gap(5);Txt(tr("NSQ means Not of Standard Quality. Spurious notices are separate and may include investigations. A notice alone is not a recall order. 13 rows lack indexed codes. Normal checks include 35 portal tables and nine PDFs. Practice uses only the nine PDFs.","NSQ म्हणजे दर्जाच्या निकषांमध्ये अपयश. बनावट औषधांबद्दलच्या सूचना वेगळ्या आहेत. चौकशी सुरू असू शकते. सूचना म्हणजे परत मागवण्याचा आदेश नाही. १३ नोंदींमध्ये शोधता येणारा क्रमांक नाही. ३५ तक्ते व नऊ PDF तपासले जातात. सरावात फक्त नऊ PDF वापरले जातात."),14,Grey)
     Gap();Txt(tr("Privacy and timing","गोपनीयता आणि वेळ"),18,Ink,Bold);Gap(5)
     Txt(tr("Images stay in memory. The app requests no internet permission. Timing starts at camera or keyboard launch, or when a photo is selected. Retries and confirmation are included. A practice image is not a physical scan.","फोटो फक्त तात्पुरते वापरले जातात. ॲप इंटरनेटची परवानगी मागत नाही. वेळेमध्ये पुन्हा प्रयत्न आणि पुष्टी समाविष्ट आहे. सरावाचा फोटो म्हणजे प्रत्यक्ष स्कॅन नाही."),14,Grey)
     Gap();Txt("CDSCO  ·  CameraX  ·  ML Kit  ·  SQLite",13,Teal,Bold)
