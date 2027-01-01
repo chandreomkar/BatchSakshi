@@ -1,0 +1,62 @@
+{
+  "sample18": {
+    "url": "https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2018/UploadAlertsFiles/NSQ%20Alert%20For%20The%20Month%20of%20March-2025.pdf",
+    "sha256": "55187790a0bec8596a6275fc05433a52a8adbe98cf46e524f40132833c238fae",
+    "rows": 70
+  },
+  "sample17": {
+    "url": "https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2018/UploadAlertsFiles/Stat2025.pdf",
+    "sha256": "13936dbae6b67edb4834d620dd02e0fa45fb086bc6521420d40262d7ccbc97b5",
+    "rows": 61
+  },
+  "sample19": {
+    "url": "https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2018/UploadAlertsFiles/mdmar25.pdf",
+    "sha256": "34d18af4c554787c9453ba804dad871ce9b139b7c08df54cdce3ebed8fd4c18d",
+    "rows": 1
+  },
+  "sample15": {
+    "url": "https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2018/UploadAlertsFiles/CDSCO%20NSQ%20ALERT%20FOR%20THE%20MONTH%20OF%20APRIL-2025.pdf",
+    "sha256": "0b97f83719198cf8202c5caba4a5feecfd20f49175732cd6ebeef4944e612c82",
+    "rows": 60
+  },
+  "sample16": {
+    "url": "https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2018/UploadAlertsFiles/stnsqapr25.pdf",
+    "sha256": "4008fb24706217375e0205f11221fe9981552979baf8c3d9e8ab9715157ffb93",
+    "rows": 136
+  },
+  "sample13": {
+    "url": "https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2018/UploadAlertsFiles/List%20of%20mdapril25.pdf",
+    "sha256": "593446c0d2142fedd7977696b7a9c38db92ffb4edc986f17ad0af1250220b36a",
+    "rows": 1
+  },
+  "sample12": {
+    "url": "https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2018/UploadAlertsFiles/NSQ%20ALERT%20MAY-2025.pdf",
+    "sha256": "ea2b9aecce6dcd1073c83dcaa661b87265c648e1096036b9e53f12cb6f727b2a",
+    "rows": 58
+  },
+  "sample11": {
+    "url": "https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2018/UploadAlertsFiles/STATE%20NSQ%20MAY-2025.pdf",
+    "sha256": "86f85691de1bcac94c6f2d88e570782f32419314f9ee80c0ff812ca353cc0a7d",
+    "rows": 128
+  },
+  "sample10": {
+    "url": "https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2018/UploadAlertsFiles/md%20Vaccine%20and%20Cosmetics%20declared%20as%20Spurious%20for%20the%20Month%20of%20May-2025.pdf",
+    "sha256": "8b0877f57cee6fd2e9ea7174be7124250dd565daaccb03d6116fc9c4d7aea15b",
+    "rows": 2
+  },
+  "sample6": {
+    "url": "https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2018/UploadAlertsFiles/CDSCO%20NSQ%20june25.pdf",
+    "sha256": "e4d55f085dcfb29bb808c55ddd89a374c1f256c4a620af95a2c50144ce410509",
+    "rows": 55
+  },
+  "sample8": {
+    "url": "https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2018/UploadAlertsFiles/STATE%20NSQ%20%20June%20-2025.pdf",
+    "sha256": "43de100540526f71bd7555afeecb84ffc64c308e1a564d37c91e0446c2b307c3",
+    "rows": 130
+  },
+  "sample7": {
+    "url": "https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2018/UploadAlertsFiles/List%20of%20spurious%20Drugs%20June-2025.pdf",
+    "sha256": "7ddd0c43d13b56f76ed1a4097c992a963e71f45430c52f25429d389c28c85e0b",
+    "rows": 4
+  }
+}

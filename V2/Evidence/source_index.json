@@ -1,0 +1,74 @@
+{
+  "jun_central": {
+    "file": "original/sample6.pdf",
+    "sha256": "e4d55f085dcfb29bb808c55ddd89a374c1f256c4a620af95a2c50144ce410509",
+    "title": "CDSCO NSQ ALERT FOR THE MONTH OF June 2025",
+    "posted": "2025-Jul-18",
+    "url": "https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2018/UploadAlertsFiles/CDSCO%20NSQ%20june25.pdf",
+    "archive": "https://cdsco.gov.in/opencms/opencms/en/Alerts/"
+  },
+  "jun_spurious": {
+    "file": "original/sample7.pdf",
+    "sha256": "7ddd0c43d13b56f76ed1a4097c992a963e71f45430c52f25429d389c28c85e0b",
+    "title": "List of spurious Drugs  for the month of June-2025",
+    "posted": "2025-Jul-18",
+    "url": "https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2018/UploadAlertsFiles/List%20of%20spurious%20Drugs%20June-2025.pdf",
+    "archive": "https://cdsco.gov.in/opencms/opencms/en/Alerts/"
+  },
+  "jun_state": {
+    "file": "original/sample8.pdf",
+    "sha256": "43de100540526f71bd7555afeecb84ffc64c308e1a564d37c91e0446c2b307c3",
+    "title": "STATE NSQ ALERT FOR THE MONTH OF June 2025",
+    "posted": "2025-Jul-18",
+    "url": "https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2018/UploadAlertsFiles/STATE%20NSQ%20%20June%20-2025.pdf",
+    "archive": "https://cdsco.gov.in/opencms/opencms/en/Alerts/"
+  },
+  "may_spurious": {
+    "file": "original/sample10.pdf",
+    "sha256": "8b0877f57cee6fd2e9ea7174be7124250dd565daaccb03d6116fc9c4d7aea15b",
+    "title": "List of Drugs, Medical Devices, Vaccine and Cosmetics declared as Spurious for the Month of May-2025",
+    "posted": "2025-Jun-20",
+    "url": "https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2018/UploadAlertsFiles/md%20Vaccine%20and%20Cosmetics%20declared%20as%20Spurious%20for%20the%20Month%20of%20May-2025.pdf",
+    "archive": "https://cdsco.gov.in/opencms/opencms/en/Alerts/"
+  },
+  "may_state": {
+    "file": "original/sample11.pdf",
+    "sha256": "86f85691de1bcac94c6f2d88e570782f32419314f9ee80c0ff812ca353cc0a7d",
+    "title": "STATE NSQ ALERT FOR THE MONTH OF MAY-2025",
+    "posted": "2025-Jun-20",
+    "url": "https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2018/UploadAlertsFiles/STATE%20NSQ%20MAY-2025.pdf",
+    "archive": "https://cdsco.gov.in/opencms/opencms/en/Alerts/"
+  },
+  "may_central": {
+    "file": "original/sample12.pdf",
+    "sha256": "ea2b9aecce6dcd1073c83dcaa661b87265c648e1096036b9e53f12cb6f727b2a",
+    "title": "NSQ ALERT FOR THE MONTH OF MAY-2025",
+    "posted": "2025-Jun-20",
+    "url": "https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2018/UploadAlertsFiles/NSQ%20ALERT%20MAY-2025.pdf",
+    "archive": "https://cdsco.gov.in/opencms/opencms/en/Alerts/"
+  },
+  "feb_state": {
+    "file": "sources/feb_state.pdf",
+    "sha256": "288824ec597a07f31db931a849b20ab7e46ee404cba10abacc4cd2e873ee0109",
+    "title": "STATE NSQ ALERT FOR THE MONTH OF FEBRUARY-2025",
+    "posted": "2025-Mar-29",
+    "url": "https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2018/UploadAlertsFiles/STATE%20NSQ%20T%20FOR%20THE%20MONTH%20OF%20FEBRUARY-2025.pdf",
+    "archive": "https://cdsco.gov.in/opencms/opencms/en/Alerts/"
+  },
+  "feb_central": {
+    "file": "sources/feb_central.pdf",
+    "sha256": "167371d7ead3be9724f89f9714e2e5a7ac7a06e9303704edd6d37e4bada50064",
+    "title": "NSQ ALERT FOR THE MONTH OF Feb-2025",
+    "posted": "2025-Mar-29",
+    "url": "https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2018/UploadAlertsFiles/NSQ%20ALERT%20FOR%20THE%20MONTH%20OF%20Feb-2025.pdf",
+    "archive": "https://cdsco.gov.in/opencms/opencms/en/Alerts/"
+  },
+  "feb_spurious": {
+    "file": "sources/feb_spurious.pdf",
+    "sha256": "5d53f397889321163e89831f85fe2006c1f12d8f9486e945ed32ad2df362cda8",
+    "title": "List of Drugs, Medical Devices, Vaccine and Cosmetics declared as Spurious for the Month of February-2025",
+    "posted": "2025-Mar-29",
+    "url": "https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2018/UploadAlertsFiles/md%20Cosmetics%20declared%20as%20Spurious%20for%20the%20Month%20of%20February-2025.pdf",
+    "archive": "https://cdsco.gov.in/opencms/opencms/en/Alerts/"
+  }
+}

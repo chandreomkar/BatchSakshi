@@ -1,0 +1,6 @@
+{
+  "wrong_digest_rejected": true,
+  "previous_bytes_retained": true,
+  "valid_replacement": true,
+  "limit": "Desktop fixture with known expected digest. No signature, downgrade prevention or crash test."
+}

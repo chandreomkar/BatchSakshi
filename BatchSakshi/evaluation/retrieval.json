@@ -1,0 +1,222 @@
+{
+  "scope": "Known practice labels only. First-pass candidate sets before any user confirmation.",
+  "text_as_printed": 9,
+  "images": 10,
+  "masked_target_included": "A07 includes a literal question mark",
+  "median_ocr_only_ms": 1345.5,
+  "exact": {
+    "all_expected_rows_found_out_of_six": 4,
+    "negative_images_with_any_alert_out_of_four": 0,
+    "negative_images_without_hits_awaiting_confirmation": 4,
+    "cases": [
+      {
+        "id": "A01",
+        "matches": [
+          "jun_central-26-IEW-1487B"
+        ],
+        "additional_candidates": []
+      },
+      {
+        "id": "A02",
+        "matches": [],
+        "additional_candidates": []
+      },
+      {
+        "id": "A03",
+        "matches": [
+          "jun_central-6-EZF-2107"
+        ],
+        "additional_candidates": []
+      },
+      {
+        "id": "A04",
+        "matches": [
+          "may_state-101-TST2301",
+          "may_state-102-TST2301",
+          "may_state-103-TST2301",
+          "may_state-104-TST2301",
+          "may_state-105-TST2301"
+        ],
+        "additional_candidates": []
+      },
+      {
+        "id": "A05",
+        "matches": [],
+        "additional_candidates": []
+      },
+      {
+        "id": "A06",
+        "matches": [
+          "jun_central-1-1-3098"
+        ],
+        "additional_candidates": []
+      },
+      {
+        "id": "A07",
+        "matches": [],
+        "additional_candidates": []
+      },
+      {
+        "id": "A08",
+        "matches": [],
+        "additional_candidates": []
+      },
+      {
+        "id": "A09",
+        "matches": [],
+        "additional_candidates": []
+      },
+      {
+        "id": "A10",
+        "matches": [],
+        "additional_candidates": []
+      }
+    ]
+  },
+  "fuzzy_0.91": {
+    "all_expected_rows_found_out_of_six": 4,
+    "negative_images_with_any_alert_out_of_four": 0,
+    "negative_images_without_hits_awaiting_confirmation": 4,
+    "cases": [
+      {
+        "id": "A01",
+        "matches": [
+          "jun_central-26-IEW-1487B"
+        ],
+        "additional_candidates": []
+      },
+      {
+        "id": "A02",
+        "matches": [],
+        "additional_candidates": []
+      },
+      {
+        "id": "A03",
+        "matches": [
+          "jun_central-6-EZF-2107"
+        ],
+        "additional_candidates": []
+      },
+      {
+        "id": "A04",
+        "matches": [
+          "may_state-101-TST2301",
+          "may_state-102-TST2301",
+          "may_state-103-TST2301",
+          "may_state-104-TST2301",
+          "may_state-105-TST2301"
+        ],
+        "additional_candidates": []
+      },
+      {
+        "id": "A05",
+        "matches": [],
+        "additional_candidates": []
+      },
+      {
+        "id": "A06",
+        "matches": [
+          "jun_central-1-1-3098"
+        ],
+        "additional_candidates": []
+      },
+      {
+        "id": "A07",
+        "matches": [],
+        "additional_candidates": []
+      },
+      {
+        "id": "A08",
+        "matches": [],
+        "additional_candidates": []
+      },
+      {
+        "id": "A09",
+        "matches": [],
+        "additional_candidates": []
+      },
+      {
+        "id": "A10",
+        "matches": [],
+        "additional_candidates": []
+      }
+    ]
+  },
+  "android": {
+    "all_expected_rows_found_out_of_six": 6,
+    "negative_images_with_any_alert_out_of_four": 0,
+    "negative_images_without_hits_awaiting_confirmation": 4,
+    "cases": [
+      {
+        "id": "A01",
+        "matches": [
+          "jun_central-26-IEW-1487B"
+        ],
+        "additional_candidates": []
+      },
+      {
+        "id": "A02",
+        "matches": [],
+        "additional_candidates": []
+      },
+      {
+        "id": "A03",
+        "matches": [
+          "jun_central-6-EZF-2107"
+        ],
+        "additional_candidates": []
+      },
+      {
+        "id": "A04",
+        "matches": [
+          "may_state-101-TST2301",
+          "may_state-102-TST2301",
+          "may_state-103-TST2301",
+          "may_state-104-TST2301",
+          "may_state-105-TST2301"
+        ],
+        "additional_candidates": []
+      },
+      {
+        "id": "A05",
+        "matches": [],
+        "additional_candidates": []
+      },
+      {
+        "id": "A06",
+        "matches": [
+          "jun_central-1-1-3098"
+        ],
+        "additional_candidates": []
+      },
+      {
+        "id": "A07",
+        "matches": [
+          "jun_central-26-IEW-1487B",
+          "jun_central-26-IEW-1487C"
+        ],
+        "additional_candidates": []
+      },
+      {
+        "id": "A08",
+        "matches": [],
+        "additional_candidates": []
+      },
+      {
+        "id": "A09",
+        "matches": [
+          "jun_central-25-IEW1480C",
+          "jun_central-26-IEW-1487C"
+        ],
+        "additional_candidates": [
+          "jun_central-26-IEW-1487C"
+        ]
+      },
+      {
+        "id": "A10",
+        "matches": [],
+        "additional_candidates": []
+      }
+    ]
+  }
+}

@@ -1,0 +1,11 @@
+# Keep the exact bytes of the archived data files, reports and package inputs.
+* -text
+gradlew text eol=lf
+gradlew.bat -text
+*.jar binary
+*.pdf binary
+*.pptx binary
+*.png binary
+*.mp4 binary
+*.zip binary
+*.sqlite binary

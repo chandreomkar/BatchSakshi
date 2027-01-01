@@ -1,0 +1,33 @@
+# Local authoring, emulator captures and temporary exports
+/.work/
+/.v2/
+/.prototype/
+
+# Distribute the installable APK and redundant full bundles through Releases.
+/*.zip
+/Round 2/BatchSakshi-source.zip
+*.apk
+*.aab
+
+# Machine-specific configuration, build output and signing material
+.gradle/
+.kotlin/
+.idea/
+build/
+__pycache__/
+.venv/
+*.pyc
+*.iml
+*.log
+local.properties
+keystore.properties
+.env
+.env.*
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.key
+*.pem
+.DS_Store
+Thumbs.db

@@ -1,0 +1,115 @@
+{
+  "sources": {
+    "feb_state": {
+      "reference_rows": 56,
+      "parsed_rows": 56,
+      "first": 1,
+      "last": 56,
+      "serial_gaps": [],
+      "repeated": 0
+    },
+    "feb_central": {
+      "reference_rows": 47,
+      "parsed_rows": 47,
+      "first": 1,
+      "last": 47,
+      "serial_gaps": [],
+      "repeated": 0
+    },
+    "feb_spurious": {
+      "reference_rows": 1,
+      "parsed_rows": 1,
+      "first": 1,
+      "last": 1,
+      "serial_gaps": [],
+      "repeated": 0
+    }
+  },
+  "records": 104,
+  "parsed": 104,
+  "missing_records": 0,
+  "extra_records": 0,
+  "fields": 416,
+  "correct": 411,
+  "wrong_or_missing": 5,
+  "by_field": {
+    "product": 104,
+    "batch": 104,
+    "expiry": 100,
+    "maker": 103
+  },
+  "index": {
+    "feb_state": {
+      "expected": 56,
+      "first": {
+        "found": 56,
+        "extra": 0,
+        "missed": 0
+      },
+      "regex": {
+        "found": 56,
+        "extra": 0,
+        "missed": 0
+      },
+      "split": {
+        "found": 56,
+        "extra": 0,
+        "missed": 0
+      }
+    },
+    "feb_central": {
+      "expected": 47,
+      "first": {
+        "found": 47,
+        "extra": 0,
+        "missed": 0
+      },
+      "regex": {
+        "found": 47,
+        "extra": 0,
+        "missed": 0
+      },
+      "split": {
+        "found": 47,
+        "extra": 0,
+        "missed": 0
+      }
+    },
+    "feb_spurious": {
+      "expected": 1,
+      "first": {
+        "found": 1,
+        "extra": 0,
+        "missed": 0
+      },
+      "regex": {
+        "found": 1,
+        "extra": 0,
+        "missed": 0
+      },
+      "split": {
+        "found": 1,
+        "extra": 0,
+        "missed": 0
+      }
+    },
+    "all": {
+      "expected": 104,
+      "first": {
+        "found": 104,
+        "extra": 0,
+        "missed": 0
+      },
+      "regex": {
+        "found": 104,
+        "extra": 0,
+        "missed": 0
+      },
+      "split": {
+        "found": 104,
+        "extra": 0,
+        "missed": 0
+      }
+    }
+  }
+}

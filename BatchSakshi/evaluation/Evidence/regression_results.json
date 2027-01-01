@@ -1,0 +1,20 @@
+{
+  "status": "PASS",
+  "source_records": 481,
+  "code_links": 480,
+  "number_of_numeric_or_corrupt_writes_blocked": 5,
+  "telma": "05240198",
+  "exact_hits_for_truncated_code": 0,
+  "may_shared_products": 5,
+  "expiry_corrections": 18,
+  "feb_expiry_corrections": 16,
+  "original_and_revised_batch_keys_equal": true,
+  "spreadsheet_guard_verified": true,
+  "relative_expiry_preserved": true,
+  "blank_expiries_preserved": true,
+  "separator_collision_retains_both": true,
+  "single_row_spelling_permutations": 4,
+  "numeric_zero_frame_rejected": true,
+  "tampered_machine_columns_rejected": 2,
+  "sqlite_version": "3.55.0"
+}

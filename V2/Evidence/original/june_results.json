@@ -1,0 +1,221 @@
+{
+  "may_state_pdf_sha256": "86f85691de1bcac94c6f2d88e570782f32419314f9ee80c0ff812ca353cc0a7d",
+  "may_selected_links": [
+    [
+      "TST2301",
+      15,
+      101
+    ],
+    [
+      "TST2301",
+      16,
+      102
+    ],
+    [
+      "TST2301",
+      16,
+      103
+    ],
+    [
+      "TST2301",
+      16,
+      104
+    ],
+    [
+      "TST2301",
+      16,
+      105
+    ]
+  ],
+  "may_overwrite_baseline": 1,
+  "may_decision": [
+    "NEAR MATCH",
+    "review evidence",
+    [
+      [
+        15,
+        101
+      ],
+      [
+        16,
+        102
+      ],
+      [
+        16,
+        103
+      ],
+      [
+        16,
+        104
+      ],
+      [
+        16,
+        105
+      ]
+    ]
+  ],
+  "single_omissions_detected": 57,
+  "pdf_sha256": "e4d55f085dcfb29bb808c55ddd89a374c1f256c4a620af95a2c50144ce410509",
+  "pdfplumber": "0.11.9",
+  "expected_links": 57,
+  "serials": 55,
+  "first_batch_only": {
+    "found": 55,
+    "missing": [
+      [
+        "IEW-1480B",
+        3,
+        25
+      ],
+      [
+        "IEW-1487B",
+        3,
+        26
+      ]
+    ],
+    "extra": [],
+    "passed": false
+  },
+  "split_on_comma": {
+    "found": 57,
+    "missing": [],
+    "extra": [],
+    "passed": true
+  },
+  "dropped_code_detected": true,
+  "simulated_duplicate_routes_to_review": true,
+  "simulated_decisions": [
+    {
+      "codes": [
+        "IEW-1487B"
+      ],
+      "fixture_flags": {},
+      "output": [
+        "MATCH",
+        "one confirmed code",
+        [
+          [
+            3,
+            26
+          ]
+        ]
+      ]
+    },
+    {
+      "codes": [
+        "IEW-1487B",
+        "IEW-1487C"
+      ],
+      "fixture_flags": {},
+      "output": [
+        "NEAR MATCH",
+        "same source row",
+        [
+          [
+            3,
+            26
+          ]
+        ]
+      ]
+    },
+    {
+      "codes": [
+        "IEW-1487B",
+        "IEW-1487X"
+      ],
+      "fixture_flags": {},
+      "output": [
+        "NEAR MATCH",
+        "review evidence",
+        [
+          [
+            3,
+            26
+          ]
+        ]
+      ]
+    },
+    {
+      "codes": [
+        "IEW-1487B"
+      ],
+      "fixture_flags": {
+        "context_ok": false
+      },
+      "output": [
+        "NEAR MATCH",
+        "review evidence",
+        [
+          [
+            3,
+            26
+          ]
+        ]
+      ]
+    },
+    {
+      "codes": [],
+      "fixture_flags": {},
+      "output": [
+        "RESCAN",
+        "insufficient evidence",
+        []
+      ]
+    },
+    {
+      "codes": [
+        "IEW-1487X"
+      ],
+      "fixture_flags": {
+        "complete": false
+      },
+      "output": [
+        "RESCAN",
+        "insufficient evidence",
+        []
+      ]
+    },
+    {
+      "codes": [
+        "IEW-1487X"
+      ],
+      "fixture_flags": {
+        "current": false
+      },
+      "output": [
+        "UPDATE",
+        "negative result blocked",
+        []
+      ]
+    },
+    {
+      "codes": [
+        "IEW-1487B"
+      ],
+      "fixture_flags": {
+        "current": false
+      },
+      "output": [
+        "MATCH",
+        "one confirmed code",
+        [
+          [
+            3,
+            26
+          ]
+        ]
+      ]
+    },
+    {
+      "codes": [
+        "IEW-1487X"
+      ],
+      "fixture_flags": {},
+      "output": [
+        "NOT LISTED",
+        "dated snapshot only",
+        []
+      ]
+    }
+  ]
+}

@@ -1,0 +1,139 @@
+{
+  "pptx_sha256": "0d50e5d718f8f3340cf19a9817cf2ac7995b2f6b7f08d8af0c6ccc7630a7b03c",
+  "pdf_sha256": "eeeb589e52be0c4796ef647399a6681f9012151a00c1d2fdf304c8c478e46d6a",
+  "template_sha256": "ff6cebe4054947b5172983791173a856135ecadc8a217babe0e552db2c30bef2",
+  "original_files_unchanged": 29,
+  "slide_size_points": [
+    720,
+    405
+  ],
+  "powerpoint_text_bounds_checked": 109,
+  "overflow": 0,
+  "layout_findings": 0,
+  "table_edit_checks": "First and final cells changed in disposable copy on slides 5, 6 and 7",
+  "slides": [
+    {
+      "page": 1,
+      "heading": "BatchSakshi",
+      "pdf_text_chars": 300,
+      "pdf_links": 0,
+      "native_tables": 0,
+      "notes": true
+    },
+    {
+      "page": 2,
+      "heading": "Problem Statement",
+      "pdf_text_chars": 469,
+      "pdf_links": 2,
+      "native_tables": 0,
+      "notes": true
+    },
+    {
+      "page": 3,
+      "heading": "Proposed Solution",
+      "pdf_text_chars": 297,
+      "pdf_links": 0,
+      "native_tables": 0,
+      "notes": true
+    },
+    {
+      "page": 4,
+      "heading": "Technical Approach",
+      "pdf_text_chars": 800,
+      "pdf_links": 0,
+      "native_tables": 0,
+      "notes": true
+    },
+    {
+      "page": 5,
+      "heading": "Key Features & USP",
+      "pdf_text_chars": 853,
+      "pdf_links": 5,
+      "native_tables": 1,
+      "notes": true
+    },
+    {
+      "page": 6,
+      "heading": "Feasibility & Viability",
+      "pdf_text_chars": 823,
+      "pdf_links": 0,
+      "native_tables": 1,
+      "notes": true
+    },
+    {
+      "page": 7,
+      "heading": "Impact & Benefits",
+      "pdf_text_chars": 892,
+      "pdf_links": 0,
+      "native_tables": 1,
+      "notes": true
+    },
+    {
+      "page": 8,
+      "heading": "Roadmap & References",
+      "pdf_text_chars": 780,
+      "pdf_links": 8,
+      "native_tables": 0,
+      "notes": true
+    }
+  ],
+  "unique_destinations_responding": 11,
+  "hyperlink_annotations": 15,
+  "urls": [
+    {
+      "url": "https://cdsco.gov.in/opencms/opencms/en/Alerts/",
+      "bytes": 152739,
+      "pdf": false
+    },
+    {
+      "url": "https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2018/UploadAlertsFiles/CDSCO%20NSQ%20june25.pdf#page=3",
+      "bytes": 188795,
+      "pdf": true
+    },
+    {
+      "url": "https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2018/UploadAlertsFiles/STATE%20NSQ%20MAY-2025.pdf#page=15",
+      "bytes": 436033,
+      "pdf": true
+    },
+    {
+      "url": "https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2018/UploadAlertsFiles/STATE%20NSQ%20T%20FOR%20THE%20MONTH%20OF%20FEBRUARY-2025.pdf#page=9",
+      "bytes": 253849,
+      "pdf": true
+    },
+    {
+      "url": "https://cdscoonline.gov.in/CDSCO/viewPublicNSQDrug",
+      "bytes": 29487,
+      "pdf": false
+    },
+    {
+      "url": "https://developers.google.com/ml-kit/vision/text-recognition/v2/android",
+      "bytes": 211383,
+      "pdf": false
+    },
+    {
+      "url": "https://github.com/Suraj-B12/StripCheck",
+      "bytes": 338549,
+      "pdf": false
+    },
+    {
+      "url": "https://github.com/Suraj-B12/StripCheck/blob/65f5041cd7bb37c56d5691e2877a65b9e6da606c/core/ingest.py#L124",
+      "bytes": 466072,
+      "pdf": false
+    },
+    {
+      "url": "https://unstop.com/hackathons/incursion-2027-24-hour-national-level-hackathon-dr-dy-patil-institute-of-technology-1806016",
+      "bytes": 31301,
+      "pdf": false
+    },
+    {
+      "url": "https://www.incursion.tech/ps/Incursion2027_Track3_Final_Hour.pdf#page=10",
+      "bytes": 2944114,
+      "pdf": true
+    },
+    {
+      "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2237744&lang=1&reg=1",
+      "bytes": 125722,
+      "pdf": false
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+[
+  {
+    "method": "exact",
+    "threshold": 1.0,
+    "listed": 164,
+    "unlisted": 600,
+    "TP": 103,
+    "FN": 61,
+    "FP": 0,
+    "TN": 498,
+    "listed_abstain": 5,
+    "negative_abstain": 102,
+    "wrong_source_only": 0,
+    "MATCH": 47,
+    "NEAR MATCH": 56,
+    "NOT LISTED": 554,
+    "UNVERIFIED": 107,
+    "recall": 0.6280487804878049,
+    "far": 0.0,
+    "far_wilson": [
+      0.0,
+      0.007655
+    ]
+  },
+  {
+    "method": "fuzzy",
+    "threshold": 0.91,
+    "listed": 164,
+    "unlisted": 600,
+    "TP": 103,
+    "FN": 61,
+    "FP": 0,
+    "TN": 498,
+    "listed_abstain": 5,
+    "negative_abstain": 102,
+    "wrong_source_only": 0,
+    "MATCH": 47,
+    "NEAR MATCH": 56,
+    "NOT LISTED": 554,
+    "UNVERIFIED": 107,
+    "recall": 0.6280487804878049,
+    "far": 0.0,
+    "far_wilson": [
+      0.0,
+      0.007655
+    ]
+  },
+  {
+    "method": "candidate",
+    "threshold": 1.0,
+    "listed": 164,
+    "unlisted": 600,
+    "TP": 134,
+    "FN": 30,
+    "FP": 1,
+    "TN": 497,
+    "listed_abstain": 5,
+    "negative_abstain": 102,
+    "wrong_source_only": 0,
+    "MATCH": 47,
+    "NEAR MATCH": 88,
+    "NOT LISTED": 522,
+    "UNVERIFIED": 107,
+    "recall": 0.8170731707317073,
+    "far": 0.002008032128514056,
+    "far_wilson": [
+      0.000355,
+      0.011285
+    ]
+  }
+]

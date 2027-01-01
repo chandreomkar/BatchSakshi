@@ -1,0 +1,193 @@
+{
+  "sources": {
+    "jun_central": {
+      "reference_rows": 55,
+      "parsed_rows": 55,
+      "first": 1,
+      "last": 55,
+      "serial_gaps": [],
+      "repeated": 0
+    },
+    "jun_spurious": {
+      "reference_rows": 4,
+      "parsed_rows": 4,
+      "first": 1,
+      "last": 4,
+      "serial_gaps": [],
+      "repeated": 0
+    },
+    "jun_state": {
+      "reference_rows": 130,
+      "parsed_rows": 130,
+      "first": 1,
+      "last": 130,
+      "serial_gaps": [],
+      "repeated": 0
+    },
+    "may_spurious": {
+      "reference_rows": 2,
+      "parsed_rows": 2,
+      "first": 1,
+      "last": 2,
+      "serial_gaps": [],
+      "repeated": 0
+    },
+    "may_state": {
+      "reference_rows": 128,
+      "parsed_rows": 128,
+      "first": 1,
+      "last": 128,
+      "serial_gaps": [],
+      "repeated": 0
+    },
+    "may_central": {
+      "reference_rows": 58,
+      "parsed_rows": 58,
+      "first": 1,
+      "last": 58,
+      "serial_gaps": [],
+      "repeated": 0
+    }
+  },
+  "records": 377,
+  "parsed": 377,
+  "missing_records": 0,
+  "extra_records": 0,
+  "fields": 1508,
+  "correct": 1489,
+  "wrong_or_missing": 19,
+  "by_field": {
+    "product": 375,
+    "batch": 374,
+    "expiry": 373,
+    "maker": 367
+  },
+  "index": {
+    "jun_central": {
+      "expected": 57,
+      "first": {
+        "found": 55,
+        "extra": 0,
+        "missed": 2
+      },
+      "regex": {
+        "found": 57,
+        "extra": 0,
+        "missed": 0
+      },
+      "split": {
+        "found": 57,
+        "extra": 0,
+        "missed": 0
+      }
+    },
+    "jun_spurious": {
+      "expected": 4,
+      "first": {
+        "found": 4,
+        "extra": 0,
+        "missed": 0
+      },
+      "regex": {
+        "found": 4,
+        "extra": 0,
+        "missed": 0
+      },
+      "split": {
+        "found": 4,
+        "extra": 0,
+        "missed": 0
+      }
+    },
+    "jun_state": {
+      "expected": 130,
+      "first": {
+        "found": 130,
+        "extra": 0,
+        "missed": 0
+      },
+      "regex": {
+        "found": 130,
+        "extra": 0,
+        "missed": 0
+      },
+      "split": {
+        "found": 130,
+        "extra": 0,
+        "missed": 0
+      }
+    },
+    "may_spurious": {
+      "expected": 2,
+      "first": {
+        "found": 2,
+        "extra": 0,
+        "missed": 0
+      },
+      "regex": {
+        "found": 2,
+        "extra": 0,
+        "missed": 0
+      },
+      "split": {
+        "found": 2,
+        "extra": 0,
+        "missed": 0
+      }
+    },
+    "may_state": {
+      "expected": 128,
+      "first": {
+        "found": 128,
+        "extra": 0,
+        "missed": 0
+      },
+      "regex": {
+        "found": 128,
+        "extra": 0,
+        "missed": 0
+      },
+      "split": {
+        "found": 128,
+        "extra": 0,
+        "missed": 0
+      }
+    },
+    "may_central": {
+      "expected": 55,
+      "first": {
+        "found": 55,
+        "extra": 0,
+        "missed": 0
+      },
+      "regex": {
+        "found": 55,
+        "extra": 0,
+        "missed": 0
+      },
+      "split": {
+        "found": 55,
+        "extra": 0,
+        "missed": 0
+      }
+    },
+    "all": {
+      "expected": 376,
+      "first": {
+        "found": 374,
+        "extra": 0,
+        "missed": 2
+      },
+      "regex": {
+        "found": 376,
+        "extra": 0,
+        "missed": 0
+      },
+      "split": {
+        "found": 376,
+        "extra": 0,
+        "missed": 0
+      }
+    }
+  }
+}
