@@ -4,7 +4,7 @@
 
 Scan a printed medicine batch, review possible matches and inspect the source PDF or saved CDSCO portal record. The Android prototype runs offline in English and Marathi.
 
-[Download Android 1.1](https://github.com/chandreomkar/BatchSakshi/releases/download/v1.1-pilot/BatchSakshi-NovYX-v1.1.apk) · [Scan update and test evidence](BatchSakshi/evaluation/Scan-1.1.md) · [Watch the walkthrough](Round%202/Demo/Practice%20walkthrough.mp4) · [Read the shortlisted deck](V2/NovYX_FH-2_BatchSakshi_V2.pdf)
+[Android 1.1 update guide](Releases/1.1/Update%20guide.md) · [Available releases](https://github.com/chandreomkar/BatchSakshi/releases) · [Scan update and test evidence](BatchSakshi/evaluation/Scan-1.1.md) · [Watch the walkthrough](Round%202/Demo/Practice%20walkthrough.mp4) · [Read the shortlisted deck](V2/NovYX_FH-2_BatchSakshi_V2.pdf)
 
 > **For supervised demonstrations only.** The offline index includes selected reports from January 2025 through November 2026. Coverage is incomplete. An absent record does not establish safety or authenticity. Do not use the pilot for treatment or dispensing decisions.
 
