@@ -1,3 +1,3 @@
 013f5379b9a739ae321a4779fcedc54ec07487fbfee53f8193d7bf3a96e0fe39  BatchSakshi-index-v1.2.sqlite
 6ae6e3853c478c5110ae6f0a74187f6c260798d445ff183b63383469225b8ffc  BatchSakshi-NovYX-v1.2.apk
-456cd68f0bdfe5e6af28e5cd7249af68a0b0604cf2d5c30e44566bf22c17adb2  BatchSakshi-v1.2-source.zip
+f9a95e1870740baeeca0d54a9ea9b213e0f5789fcd97325e1cfa7580c0134517  BatchSakshi-v1.2-source.zip

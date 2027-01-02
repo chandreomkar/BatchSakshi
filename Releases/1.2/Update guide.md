@@ -1,12 +1,22 @@
 # BatchSakshi 1.2 · NovYX
 
+[Get the v1.2 files](https://github.com/chandreomkar/BatchSakshi/releases/tag/v1.2-pilot) · [SHA-256 checksums](SHA256SUMS.txt)
+
+## Downloads
+
+| File | Use |
+| --- | --- |
+| [Android APK](https://github.com/chandreomkar/BatchSakshi/releases/download/v1.2-pilot/BatchSakshi-NovYX-v1.2.apk) | Install the pilot on an Android 8 or newer test device. The offline data is included. |
+| [Source ZIP](https://github.com/chandreomkar/BatchSakshi/releases/download/v1.2-pilot/BatchSakshi-v1.2-source.zip) | Extract and open the BatchSakshi directory in Android Studio. |
+| [SQLite database](https://github.com/chandreomkar/BatchSakshi/releases/download/v1.2-pilot/BatchSakshi-index-v1.2.sqlite) | Open the `alerts` view in a SQLite viewer. The file is for inspection only. |
+
 ## Building from GitHub
 
 Follow the [1.2 build instructions](../../README.md#build-and-verify) to create `app-pilot.apk`. Install it on an Android 8 or newer test device. The home screen should show **7,600 batch links**. If an existing installation uses a different signing key, use a separate test profile or emulator. Removing an installation erases its local data.
 
 ## Using the team package
 
-If you already have `BatchSakshi-NovYX-v1.2.apk`, it uses the same signing certificate as the team’s 1.1 pilot and can upgrade it in place. The [checksums](SHA256SUMS.txt) identify the original team files. An APK built with a different local signing key will have a different checksum.
+The team APK uses a development signing key. Independently built APKs can have a different signature and checksum. Check the downloaded files against the [published hashes](SHA256SUMS.txt).
 
 Both builds include the expanded archive. For an optional inspection copy, run `python tools/export_index.py` from the Android project and open the `alerts` view in `build/exports/BatchSakshi-index-v1.2.sqlite`.
 

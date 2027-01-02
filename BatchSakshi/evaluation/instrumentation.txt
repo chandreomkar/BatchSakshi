@@ -1,8 +1,0 @@
-
-org.novyx.batchsakshi.OfflineTest:....
-
-Time: 15.625
-
-OK (4 tests)
-
-

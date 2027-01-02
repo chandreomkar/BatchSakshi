@@ -16,7 +16,7 @@ def similarity(a,b):
 def key(s):return re.sub('[^A-Z0-9]','',s.upper())
 with sqlite3.connect(db.as_uri()+'?mode=ro',uri=True) as d:
     rows={f'{s}-{n}-{c}':k for s,n,c,k in d.execute('SELECT * FROM ids')}
-trial=json.loads((root/'evaluation/practice-report.json').read_text('utf-8-sig'))
+trial=json.loads((root/'evaluation/db12/ocr.json').read_text('utf-8-sig'))
 data=trial['trials']
 assert len(data)==10 and trial['airplaneMode']
 expect={

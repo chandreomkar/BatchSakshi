@@ -1,6 +1,6 @@
 # BatchSakshi 1.2 · Offline database
 
-The ordinary search has 7,600 links between batch identifiers and saved reports. This is an increase of 3,128 links from 1.1. There are 7,281 distinct indexed code strings. Different products, labs and reporting periods can share a code. The index includes selected reports from January 2019 through November 2026. It cannot establish current status or safety.
+The ordinary search has 7,600 links between batch identifiers and saved reports. There are 7,281 distinct indexed code strings. Different products, labs and reporting periods can share a code. The index includes selected reports from January 2019 through November 2026. It cannot establish current status or safety.
 
 ## Sources and counting
 
@@ -19,7 +19,7 @@ The ordinary search has 7,600 links between batch identifiers and saved reports.
 | Seven additional supporting or revised PDFs | 21 | 0 |
 | **Total** | **7,667** | **7,600** |
 
-The [CDSCO public portal](https://cdscoonline.gov.in/CDSCO/viewPublicNSQDrug) supplies 92 NSQ tables and 15 spurious tables. The [CDSCO archive](https://cdsco.gov.in/opencms/opencms/en/Alerts/) supplies the PDFs. See [source URLs and response checksums](../tools/portal_sources.json), [PDF references](../tools/bulletins.json) and [original PDF checksums](Evidence/source_index.json). The new historical tables add 3,130 links. Two additional PDF links and the removal of four redundant search entries from the previous snapshot give the net increase.
+The [CDSCO public portal](https://cdscoonline.gov.in/CDSCO/viewPublicNSQDrug) supplies 92 NSQ tables and 15 spurious tables. The [CDSCO archive](https://cdsco.gov.in/opencms/opencms/en/Alerts/) supplies the PDFs. See [source URLs and response checksums](../tools/portal_sources.json), [PDF references](../tools/bulletins.json) and [original PDF checksums](Evidence/source_index.json).
 
 - All original raw fields are preserved. Seventeen identical rows within their respective monthly responses retain their ordinals but share one search result per distinct payload. Separate products using TST2301 remain visible.
 - Some records contain multiple codes. There are 42 source rows without an indexed code. An annotation in a batch cell is preserved separately from the searchable part.
@@ -28,7 +28,7 @@ The [CDSCO public portal](https://cdscoonline.gov.in/CDSCO/viewPublicNSQDrug) su
 
 ## Verification
 
-[33 unit tests](db12/units.json) and [six Android tests](db12/instrumented.txt) passed. On an isolated Android API 37 emulator, the development-signed 1.2 APK installed over 1.1. An Android System UI startup delay cleared before the pilot UI checks.
+[33 unit tests](db12/units.json) and [six Android tests](db12/instrumented.txt) passed. On an isolated Android API 37 emulator, the development-signed 1.2 APK passed an in-place upgrade check. An Android System UI startup delay cleared before the pilot UI checks.
 
 With airplane mode on, a virtual camera [read a rendered 2019 label](db12/read12.png), [found the candidate](db12/old12.png) and [opened the saved entry](db12/record12.png). The pilot displayed [a revised alert](db12/review12.png), [highlighted the PDF row](db12/revised12.png), [opened an additional 2025 PDF](db12/newpdf12.png) and [showed a scoped no-hit result](db12/prior12.png). Counts were verified in [English](db12/home12.png) and [Marathi](db12/mr12.png).
 

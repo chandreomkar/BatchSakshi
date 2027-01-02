@@ -23,6 +23,6 @@ For the official test obtain the organizer’s licensed common set, including th
 
 If the organizer does not specify the calculation, score MATCH and NEAR MATCH as alerts. On listed cases require the correct row among retained results. Include wrong-row alerts, unreadable labels and abstentions in listed misses. Count alerted unlisted inputs as FP and decided unlisted inputs without an alert as TN. Publish TP, FN, FP, TN, unresolved counts, negative coverage, recall TP/(TP+FN), false-alert rate FP/(FP+TN), uncertainty intervals and all-case sensitivity to abstentions. Report the actual operating point. If the 1% constraint cannot be supported, say so. Each false alert changes the rate by one percentage point with only 100 eligible independent negatives. The organizer lists 200 non-listed photos as an optional target. Synthetic cases cannot replace the common set.
 
-## Five-pack rehearsal for Round 2
+## Five-pack rehearsal
 
 Practice with A01 and A03 as the two listed failing batches, plus A02, A05 and A08 as the three unlisted controls. Use a separate session from the ten timed tasks. For the actual demonstration use permitted packs or approved mock-ups, scan them live and report all five observed verdicts and times. Keep any typed fallback visible. This rehearsal sheet cannot establish performance on reflective or curved packaging.
