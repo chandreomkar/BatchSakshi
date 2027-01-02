@@ -4,7 +4,7 @@
 
 Scan a printed medicine batch, review possible matches and inspect the source PDF or saved CDSCO portal record. The Android prototype runs offline in English and Marathi.
 
-[Android 1.2 update guide](Releases/1.2/Update%20guide.md) · [Available releases](https://github.com/chandreomkar/BatchSakshi/releases) · [Database coverage and tests](BatchSakshi/evaluation/Database-1.2.md) · [Watch the walkthrough](Round%202/Demo/Practice%20walkthrough.mp4) · [Read the shortlisted deck](V2/NovYX_FH-2_BatchSakshi_V2.pdf)
+[Build v1.2](#build-and-verify) · [Reproduce the two-minute demo](DEMO.md) · [Database coverage and tests](BatchSakshi/evaluation/Database-1.2.md) · [Android update guide](Releases/1.2/Update%20guide.md) · [Read the shortlisted deck](V2/NovYX_FH-2_BatchSakshi_V2.pdf)
 
 > **For supervised demonstrations only.** The offline index includes selected reports from January 2019 through November 2026. Coverage is incomplete. An absent record does not establish safety or authenticity. Do not use the pilot for treatment or dispensing decisions.
 
@@ -17,7 +17,7 @@ Scan a printed medicine batch, review possible matches and inspect the source PD
 
 ## Try it offline
 
-Install the development-signed APK on an Android 8 or newer test device and enable airplane mode. Use **Open camera**, **Use photo** or **Type batch**. Check every character before tapping **Check batch**.
+Build the [1.2 pilot](#build-and-verify) and install it on an Android 8 or newer test device. Enable airplane mode and turn off Wi-Fi. Use **Open camera**, **Use photo** or **Type batch**. Check every character before tapping **Check batch**.
 
 - **NOT LISTED HERE** means the code has no matching entry in the bundled index. It says nothing about the medicine's safety.
 - **CHECK CODE** asks you to reread an uncertain number. **UNVERIFIED** warns that the archive check failed or the demo is simulating overdue data.
@@ -32,17 +32,26 @@ The **Practice lab** uses rendered training labels and the original nine PDFs to
 | A02 with **Simulate overdue list** | The result stays unverified when coverage is overdue. |
 | Manual entry · `05240198` | The leading zero survives. Dropping it cannot produce a confirmed match. |
 
-[Printable labels](Round%202/Demo/Practice%20labels.pdf) · [Virtual camera recording](Round%202/Demo/Virtual%20camera%20test.mp4) · [Pilot test results and limits](BatchSakshi/evaluation/Android.md)
+[Printable labels](Round%202/Demo/Practice%20labels.pdf) · [Earlier practice walkthrough](Round%202/Demo/Practice%20walkthrough.mp4) · [Virtual camera recording](Round%202/Demo/Virtual%20camera%20test.mp4) · [Pilot test results and limits](BatchSakshi/evaluation/Android.md)
 
 ## Build and verify
 
-Open **[BatchSakshi/](BatchSakshi/)** in Android Studio. The [build guide](BatchSakshi/README.md) covers the SDK, dependencies, instrumentation and evidence pipeline. With the Android SDK and JDK configured, run the following from the repository root on Windows.
+Clone this repository and open the **[BatchSakshi/](BatchSakshi/)** subfolder in Android Studio. It contains the Gradle wrapper, app, tests and offline data. The APK on the original v1.0 release uses an older archive.
+
+The 1.2 build was checked with Android SDK Platform 37, JBR 25 and Python 3.11. Gradle needs network access on the first build unless the dependencies are cached. The app can then search offline. In PowerShell, with the SDK and JDK configured, run the following commands.
 
 ```powershell
-cd BatchSakshi
+git clone https://github.com/chandreomkar/BatchSakshi.git
+Set-Location BatchSakshi/BatchSakshi
 .\gradlew.bat testDebugUnitTest assemblePilot
 python tools/check_release.py app/build/outputs/apk/pilot/app-pilot.apk
 ```
+
+On macOS or Linux, run `./gradlew testDebugUnitTest assemblePilot` from the same Android project directory. The build produces `app/build/outputs/apk/pilot/app-pilot.apk` with a local development signature. The verification script checks the source counts, PDF hashes, batch identifiers, packaged assets and OCR libraries.
+
+- [Build, architecture and device tests](BatchSakshi/README.md) explain how to run the project and rebuild the data.
+- [Matching tests](BatchSakshi/app/src/test/java/org/novyx/batchsakshi/EngineTest.kt) cover matching rules. [Android tests](BatchSakshi/app/src/androidTest/java/org/novyx/batchsakshi/OfflineTest.kt) cover the archive, on-device OCR, PDF references and damaged backups.
+- Run `python tools/export_index.py` to inspect the merged data in `build/exports/BatchSakshi-index-v1.2.sqlite`. The app already contains the required data.
 
 Normal search covers 7,600 links and 7,281 distinct codes. The archive contains 18 PDFs and 107 tables. The [CDSCO portal](https://cdscoonline.gov.in/CDSCO/viewPublicNSQDrug) data are saved offline. Practice uses the original 480 links from 481 PDF rows. [Source checksums](BatchSakshi/evaluation/Evidence/source_index.json) and [validation notes](BatchSakshi/evaluation/Evidence/Validation.md) document the archive. Physical-device testing and independent human review remain open.
 
